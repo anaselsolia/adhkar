@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D5E50">
-<meta name="description" content="أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية الثناء، والرقية الشرعية، وعدّاد أشواط العمرة، بخمس لغات.">
+<meta name="description" content="أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية لكل حال، والرقية الشرعية، وعدّاد أشواط العمرة، بخمس لغات.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -86,6 +86,22 @@ html[lang="ur"] .meta details p{font-family:var(--f-urdu);line-height:2.2}
 button:focus-visible,.tab:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .finish{text-align:center;padding:26px 16px;color:var(--pine);font-size:1.15rem}
 .note{color:var(--muted);font-size:.82rem;margin-top:26px;text-align:center}
+/* بماذا تشعر؟ */
+.feel-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .95rem var(--f-ui);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--surface)}
+.feel-prompt{color:var(--muted);text-align:center;margin:20px auto;max-width:42ch}
+/* مشاركة كصورة */
+.share{display:inline-block;margin-top:6px;background:none;border:none;padding:2px 0;color:var(--pine);font:500 .85rem var(--f-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,15,13,.72);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet[hidden]{display:none}
+.sheet-box{background:var(--surface);border-radius:18px;padding:16px;max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;overflow:auto}
+.sheet-box img{max-height:60vh;max-width:100%;border-radius:12px;display:block}
+.sheet-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sh-primary,.sh-btn{font:600 .95rem var(--f-ui);border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none;line-height:1.2}
+.sh-primary{background:var(--pine);color:var(--surface);border:none}
+.sh-btn{background:none;border:1px solid var(--line);color:var(--ink)}
+.sheet-hint,.sheet-status{margin:0;color:var(--muted);font-size:.82rem;text-align:center}
 /* عدّاد العمرة */
 .umrah{display:flex;flex-direction:column;align-items:center;gap:16px}
 .seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;width:100%;max-width:380px}
@@ -156,6 +172,18 @@ html[lang="hi"] .g-mean{font-family:var(--f-hindi)}
     <div class="finish" id="finish" hidden></div>
   </section>
   <p class="note" id="note"></p>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+    <div class="sheet-box">
+      <p class="sheet-status" id="sheet-status"></p>
+      <img id="sheet-img" alt="" hidden>
+      <div class="sheet-actions">
+        <button type="button" class="sh-primary" id="sh-share" hidden></button>
+        <a class="sh-btn" id="sh-save" download="wird-adhkar.png" hidden></a>
+        <button type="button" class="sh-btn" id="sh-close"></button>
+      </div>
+      <p class="sheet-hint" id="sheet-hint"></p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -179,6 +207,7 @@ const SEC_UI={
   prayer:{ar:["بعد الصلاة","أذكار بعد الصلاة","بعد السلام من الصلاة المفروضة"],en:["After Prayer","After the Prayer","After the salam of each obligatory prayer"],tr:["Namazdan Sonra","Namaz Sonrası Zikirler","Farz namazlarda selam verdikten sonra"],ur:["نماز کے بعد","نماز کے بعد کے اذکار","فرض نماز کا سلام پھیرنے کے بعد"],hi:["नमाज़ के बाद", "नमाज़ के बाद के अज़कार", "फ़र्ज़ नमाज़ का सलाम फेरने के बाद"]},
   dhikr:{ar:["أذكار","أذكار في أي وقت","وِرد يومي يُقال في أي وقت من اليوم"],en:["Dhikr","Daily Dhikr","A daily wird you can say at any time of day"],tr:["Zikir","Günlük Zikir","Günün herhangi bir vaktinde okunabilen günlük vird"],ur:["اذکار","کسی بھی وقت کے اذکار","روزانہ کا ورد جو دن میں کسی بھی وقت پڑھا جا سکتا ہے"],hi:["अज़कार","किसी भी वक़्त के अज़कार","रोज़ाना का विर्द जो दिन में किसी भी वक़्त पढ़ा जा सकता है"]},
   thana:{ar:["أدعية الثناء","أدعية الثناء على الله","ثناء على الله بما أثنى به على نفسه وبما علّمه النبي ﷺ"],en:["Praise","Praising Allah","Praising Allah with the words He and His Prophet ﷺ taught"],tr:["Sena","Allah'a Sena Duaları","Allah'ı, kendisinin ve Peygamber'inin (s.a.v.) öğrettiği sözlerle övmek"],ur:["ثنا","اللہ کی ثنا کی دعائیں","اللہ کی ثنا ان الفاظ سے جو اس نے اور اس کے نبی ﷺ نے سکھائے"],hi:["सना","अल्लाह की सना की दुआएं","अल्लाह की सना उन अलफ़ाज़ से जो उसने और उसके नबी ﷺ ने सिखाए"]},
+  feel:{ar:["بماذا تشعر؟","بماذا تشعر؟","أدعية ثابتة عن النبي ﷺ لكل حال من أحوال القلب"],en:["How do you feel?","How do you feel?","Authentic supplications for every state of the heart"],tr:["Nasıl hissediyorsun?","Nasıl hissediyorsun?","Kalbin her hâli için Peygamber'den (s.a.v.) sahih dualar"],ur:["کیسا محسوس کر رہے ہیں؟","آپ کیسا محسوس کر رہے ہیں؟","دل کی ہر کیفیت کے لیے نبی ﷺ سے ثابت دعائیں"],hi:["कैसा महसूस कर रहे हैं?","आप कैसा महसूस कर रहे हैं?","दिल की हर कैफ़ियत के लिए नबी ﷺ से साबित दुआएं"]},
   umrah:{ar:["العمرة","عدّاد العمرة","اضغط الزر الكبير كلما أكملت شوطًا، ويبقى العدد محفوظًا حتى لو أغلقت التطبيق"],en:["Umrah","Umrah Counter","Tap the big button each time you finish a round. The count stays saved even if you close the app."],tr:["Umre","Umre Sayacı","Her şavtı bitirdiğinde büyük düğmeye dokun. Uygulamayı kapatsan bile sayı kayıtlı kalır."],ur:["عمرہ","عمرہ کاؤنٹر","ہر چکر مکمل ہونے پر بڑا بٹن دبائیں۔ ایپ بند کرنے پر بھی گنتی محفوظ رہتی ہے۔"],hi:["उमरा","उमरा काउंटर","हर चक्कर पूरा होने पर बड़ा बटन दबाएं। ऐप बंद करने पर भी गिनती सेव रहती है।"]},
   ruqyah:{ar:["الرقية","الرقية الشرعية","يقرؤها المسلم على نفسه أو على المريض، مع النفث ووضع اليد على موضع الألم"],en:["Ruqyah","Ruqyah (Healing Recitation)","Recite over yourself or the sick, blowing gently and placing your hand where it hurts"],tr:["Rukye","Şer'î Rukye","Kendine veya hastaya okunur; hafifçe üflenir ve el ağrıyan yere konur"],ur:["رقیہ","شرعی رقیہ (دم)","اپنے اوپر یا مریض پر پڑھیں، ہلکا سا پھونکیں اور درد کی جگہ پر ہاتھ رکھیں"],hi:["रुक़्या", "शरई रुक़्या (दम)", "अपने ऊपर या मरीज़ पर पढ़ें, हल्का सा फूंकें और दर्द की जगह पर हाथ रखें"]}
 };
@@ -198,10 +227,14 @@ const SURA={
   araf:{ar:"الأعراف",en:"Al-A'raf",tr:"A'râf",ur:"الاعراف",hi:"अल-आराफ़"},
   yunus:{ar:"يونس",en:"Yunus",tr:"Yûnus",ur:"یونس",hi:"यूनुस"},
   taha:{ar:"طه",en:"Ta-Ha",tr:"Tâhâ",ur:"طٰہٰ",hi:"ता-हा"},
+  imran:{ar:"آل عمران",en:"Al 'Imran",tr:"Âl-i İmrân",ur:"آلِ عمران",hi:"आले इमरान"},
+  kahf:{ar:"الكهف",en:"Al-Kahf",tr:"Kehf",ur:"الکہف",hi:"अल-कहफ़"},
   anbiya:{ar:"الأنبياء",en:"Al-Anbiya",tr:"Enbiyâ",ur:"الانبیاء",hi:"अल-अंबिया"},
   isra:{ar:"الإسراء",en:"Al-Isra",tr:"İsrâ",ur:"الاسراء",hi:"अल-इसरा"}
 };
 const H={
+  "دعوة المكروب":{en:"The supplication of one in distress",tr:"Sıkıntıdakinin duası",ur:"پریشان حال کی دعا",hi:"परेशान हाल की दुआ"},
+  "دعاء الاستخارة":{en:"The prayer for guidance (Istikhara)",tr:"İstihare duası",ur:"دعائے استخارہ",hi:"दुआ-ए-इस्तिख़ारा"},
   "دعاء الاستفتاح":{en:"Opening supplication of the prayer",tr:"İstiftah duası (Sübhâneke)",ur:"دعائے استفتاح (ثنا)",hi:"दुआ-ए-इस्तिफ़्ताह (सना)"},
   "من دعاء النبي ﷺ في قيام الليل":{en:"From the Prophet's ﷺ night prayer supplication",tr:"Peygamber'in (s.a.v.) gece namazı duasından",ur:"نبی ﷺ کی تہجد کی دعا سے",hi:"नबी ﷺ की तहज्जुद की दुआ से"},
   "دعاء الكرب":{en:"Supplication in distress",tr:"Sıkıntı anı duası",ur:"پریشانی کی دعا",hi:"परेशानी की दुआ"},
@@ -723,12 +756,90 @@ const THANA=[
    f:"قال النبي ﷺ: لقد رأيت اثني عشر ملكًا يبتدرونها أيّهم يرفعها.",ft:F("The Prophet ﷺ said: I saw twelve angels racing to be the one to raise it up.","Peygamber (s.a.v.): 'On iki meleğin, hangisinin onu yukarı çıkaracağı için yarıştığını gördüm' buyurdu.","نبی ﷺ نے فرمایا: میں نے بارہ فرشتوں کو دیکھا جو ایک دوسرے سے آگے بڑھ رہے تھے کہ کون اسے اوپر لے جائے۔","नबी ﷺ ने फ़रमाया: मैंने बारह फ़रिश्तों को देखा जो एक-दूसरे से आगे बढ़ रहे थे कि कौन इसे ऊपर ले जाए।")}
 ];
 
+/* ============ بماذا تشعر؟ ============ */
+const FEEL_PROMPT={ar:"اختر ما تشعر به الآن، لتجد ما ورد عن النبي ﷺ من دعاء في مثل حالك.",en:"Choose how you feel right now to find what the Prophet ﷺ said in a situation like yours.",tr:"Şu an ne hissettiğini seç; senin durumunda Peygamber'den (s.a.v.) gelen duaları bul.",ur:"ابھی آپ جو محسوس کر رہے ہیں اسے چنیں، تاکہ آپ کی جیسی حالت کے لیے نبی ﷺ سے منقول دعا مل جائے۔",hi:"अभी आप जो महसूस कर रहे हैं उसे चुनें, ताकि आप जैसी हालत के लिए नबी ﷺ से मनक़ूल दुआ मिल जाए।"};
+const D_HAMM={
+ x:"اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجِلَاءَ حُزْنِي، وَذَهَابَ هَمِّي",n:1,r:["ahmad"],
+ t:T("Allāhumma innī 'abduk, ibnu 'abdik, ibnu amatik, nāsiyatī bi-yadik, mādin fiyya hukmuk, 'adlun fiyya qadā'uk, as'aluka bi-kulli smin huwa lak, sammayta bihī nafsak, aw anzaltahū fī kitābik, aw 'allamtahū ahadan min khalqik, awi sta'tharta bihī fī 'ilmi l-ghaybi 'indak, an taj'ala l-qur'āna rabī'a qalbī, wa nūra sadrī, wa jalā'a huznī, wa dhahāba hammī.",
+ "O Allah, I am Your servant, son of Your servant, son of Your maidservant. My forelock is in Your hand; Your judgement over me is ever executed, and Your decree over me is just. I ask You by every name that is Yours, with which You named Yourself, or revealed in Your Book, or taught to any of Your creation, or kept with Yourself in the knowledge of the unseen, to make the Quran the spring of my heart, the light of my chest, the removal of my sorrow, and the departure of my worry.",
+ "Allah'ım! Ben senin kulunum, kulunun oğluyum, cariyenin oğluyum. Perçemim senin elindedir. Hakkımdaki hükmün geçerlidir, kazan hakkımda adalettir. Kendini isimlendirdiğin, kitabında indirdiğin, kullarından birine öğrettiğin ya da katında gayb ilminde sakladığın sana ait her isimle senden istiyorum: Kur'an'ı kalbimin baharı, göğsümün nuru, hüznümün gidericisi ve kederimin gidişi kıl.",
+ "اے اللہ! میں تیرا بندہ ہوں، تیرے بندے کا بیٹا، تیری بندی کا بیٹا۔ میری پیشانی تیرے ہاتھ میں ہے، میرے بارے میں تیرا حکم جاری ہے، میرے بارے میں تیرا فیصلہ انصاف ہے۔ میں تجھ سے تیرے ہر اس نام کے وسیلے سے مانگتا ہوں جو تیرا ہے، جو تو نے اپنے لیے رکھا، یا اپنی کتاب میں نازل کیا، یا اپنی مخلوق میں سے کسی کو سکھایا، یا اپنے پاس علمِ غیب میں محفوظ رکھا، کہ تو قرآن کو میرے دل کی بہار، میرے سینے کا نور، میرے غم کو دور کرنے والا اور میری فکر کو لے جانے والا بنا دے۔",
+ "ऐ अल्लाह! मैं तेरा बंदा हूँ, तेरे बंदे का बेटा, तेरी बंदी का बेटा। मेरी पेशानी तेरे हाथ में है, मेरे बारे में तेरा हुक्म जारी है, मेरे बारे में तेरा फ़ैसला इंसाफ़ है। मैं तुझसे तेरे हर उस नाम के वसीले से मांगता हूँ जो तेरा है, जो तूने अपने लिए रखा, या अपनी किताब में उतारा, या अपनी मख़लूक़ में से किसी को सिखाया, या अपने पास इल्मे ग़ैब में महफ़ूज़ रखा, कि तू क़ुरआन को मेरे दिल की बहार, मेरे सीने का नूर, मेरे ग़म को दूर करने वाला और मेरी फ़िक्र को ले जाने वाला बना दे।"),
+ f:"ما قالها أحد قط إلا أذهب الله همّه وحزنه، وأبدله مكانه فرحًا.",
+ ft:F("Whoever says it, Allah removes his worry and sorrow and replaces it with joy.","Bunu söyleyen herkesin Allah kederini ve hüznünü giderir, yerine sevinç verir.","جو بھی یہ کہے، اللہ اس کی فکر اور غم دور کر کے اس کی جگہ خوشی عطا فرما دیتا ہے۔","जो भी यह कहे, अल्लाह उसकी फ़िक्र और ग़म दूर करके उसकी जगह ख़ुशी अता फ़रमा देता है।")};
+const D_HASBI={x:"حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",n:7,r:["abudawud"],key:"hasbi"};
+const D_BISMILLAH={x:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",n:3,r:["abudawud","tirmidhi"],key:"bismillah"};
+const FEELINGS=[
+ {id:"worry",label:{ar:"القلق والهمّ",en:"Worry and anxiety",tr:"Kaygı ve endişe",ur:"فکر اور پریشانی",hi:"फ़िक्र और बेचैनी"},items:[{...D_HAMM},{...MORNING[22]},{...D_HASBI}]},
+ {id:"sad",label:{ar:"الحزن",en:"Sadness",tr:"Hüzün",ur:"غم",hi:"ग़म"},items:[{...D_HAMM},{...THANA[10]}]},
+ {id:"distress",label:{ar:"الكرب والضيق",en:"Distress",tr:"Sıkıntı ve darlık",ur:"مصیبت اور تنگی",hi:"मुसीबत और तंगी"},items:[
+   {...THANA[4]},
+   {x:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",n:1,r:["tirmidhi"],
+    t:T("Yā hayyu yā qayyūmu bi-rahmatika astaghīth.","O Ever-Living, O Sustainer, by Your mercy I seek help.","Ey Hayy, ey Kayyûm! Rahmetinle yardım dilerim.","اے ہمیشہ زندہ رہنے والے، اے سب کو تھامنے والے! تیری رحمت کے وسیلے سے فریاد کرتا ہوں۔","ऐ हमेशा ज़िंदा रहने वाले, ऐ सबको थामने वाले! तेरी रहमत के वसीले से फ़रियाद करता हूँ।"),
+    f:"كان النبي ﷺ إذا كربه أمر قالها.",ft:F("The Prophet ﷺ would say it when something distressed him.","Peygamber (s.a.v.) bir şey onu sıkıntıya soktuğunda bunu söylerdi.","نبی ﷺ کو جب کوئی معاملہ پریشان کرتا تو یہ کہتے۔","नबी ﷺ को जब कोई मामला परेशान करता तो यह कहते।")},
+   {x:"اللَّهُ اللَّهُ رَبِّي لَا أُشْرِكُ بِهِ شَيْئًا",n:1,r:["abudawud"],
+    t:T("Allāhu llāhu rabbī lā ushriku bihī shay'ā.","Allah, Allah is my Lord; I associate nothing with Him.","Allah, Allah benim Rabbimdir; O'na hiçbir şeyi ortak koşmam.","اللہ، اللہ میرا رب ہے، میں اس کے ساتھ کسی کو شریک نہیں کرتا۔","अल्लाह, अल्लाह मेरा रब है, मैं उसके साथ किसी को शरीक नहीं करता।"),
+    f:"علّمها النبي ﷺ أسماء بنت عميس لتقولها عند الكرب.",ft:F("The Prophet ﷺ taught it to Asma' bint 'Umays to say in distress.","Peygamber (s.a.v.) bunu sıkıntı anında söylemesi için Esmâ bint Umeys'e öğretti.","نبی ﷺ نے یہ اسماء بنت عمیس کو پریشانی کے وقت پڑھنے کے لیے سکھائی۔","नबी ﷺ ने यह असमा बिन्त उमैस को परेशानी के वक़्त पढ़ने के लिए सिखाई।")},
+   {h:"دعوة المكروب",x:"اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَٰهَ إِلَّا أَنْتَ",n:1,r:["abudawud"],
+    t:T("Allāhumma rahmataka arjū, fa-lā takilnī ilā nafsī tarfata 'ayn, wa aslih lī sha'nī kullah, lā ilāha illā ant.","O Allah, it is Your mercy that I hope for, so do not leave me to myself even for the blink of an eye, and set right all my affairs. There is no god but You.","Allah'ım! Rahmetini umuyorum. Beni göz açıp kapayıncaya kadar bile nefsime bırakma, bütün işlerimi düzelt. Senden başka ilah yoktur.","اے اللہ! میں تیری ہی رحمت کی امید رکھتا ہوں، تو مجھے پلک جھپکنے کے برابر بھی میرے نفس کے حوالے نہ کر، اور میرے سارے کام درست فرما دے۔ تیرے سوا کوئی معبود نہیں۔","ऐ अल्लाह! मैं तेरी ही रहमत की उम्मीद रखता हूँ, तो मुझे पलक झपकने के बराबर भी मेरे नफ़्स के हवाले न कर, और मेरे सारे काम दुरुस्त फ़रमा दे। तेरे सिवा कोई माबूद नहीं।")}
+ ]},
+ {id:"fear",label:{ar:"الخوف",en:"Fear",tr:"Korku",ur:"خوف",hi:"डर"},items:[
+   {x:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",n:1,q:["imran","173"],r:["bukhari"],
+    t:T("Hasbuna llāhu wa ni'ma l-wakīl.","Allah is sufficient for us, and He is the best Disposer of affairs.","Allah bize yeter; O ne güzel vekildir.","ہمیں اللہ کافی ہے اور وہ بہترین کارساز ہے۔","हमें अल्लाह काफ़ी है और वह सबसे अच्छा कारसाज़ है।"),
+    f:"قالها إبراهيم عليه السلام حين أُلقي في النار، وقالها محمد ﷺ حين قيل له: إن الناس قد جمعوا لكم.",
+    ft:F("Ibrahim (peace be upon him) said it when he was thrown into the fire, and Muhammad ﷺ said it when told: 'The people have gathered against you.'","İbrahim (a.s.) ateşe atıldığında, Muhammed (s.a.v.) de kendisine 'İnsanlar size karşı toplandı' denildiğinde bunu söyledi.","ابراہیم علیہ السلام نے آگ میں ڈالے جاتے وقت یہ کہا، اور محمد ﷺ نے اس وقت کہا جب ان سے کہا گیا کہ لوگ تمہارے خلاف جمع ہو گئے ہیں۔","इब्राहीम अलैहिस्सलाम ने आग में डाले जाते वक़्त यह कहा, और मुहम्मद ﷺ ने उस वक़्त कहा जब उनसे कहा गया कि लोग तुम्हारे ख़िलाफ़ जमा हो गए हैं।")},
+   {x:"اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",n:1,r:["abudawud"],
+    t:T("Allāhumma innā naj'aluka fī nuhūrihim, wa na'ūdhu bika min shurūrihim.","O Allah, we place You before them, and we seek refuge in You from their evil.","Allah'ım! Seni onların karşısına koyuyoruz ve onların şerlerinden sana sığınıyoruz.","اے اللہ! ہم تجھے ان کے مقابلے میں کرتے ہیں اور ان کے شر سے تیری پناہ مانگتے ہیں۔","ऐ अल्लाह! हम तुझे उनके मुक़ाबले में करते हैं और उनकी बुराई से तेरी पनाह मांगते हैं।"),
+    f:"كان النبي ﷺ إذا خاف قومًا قالها.",ft:F("The Prophet ﷺ would say it when he feared a people.","Peygamber (s.a.v.) bir topluluktan korktuğunda bunu söylerdi.","نبی ﷺ جب کسی قوم سے خطرہ محسوس کرتے تو یہ کہتے۔","नबी ﷺ जब किसी क़ौम से ख़तरा महसूस करते तो यह कहते।")},
+   {x:"اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ",n:1,r:["muslim"],
+    t:T("Allāhumma kfinīhim bimā shi't.","O Allah, protect me from them however You will.","Allah'ım! Onlara karşı dilediğin şekilde bana yet.","اے اللہ! جیسے تو چاہے ان سے میری کفایت فرما۔","ऐ अल्लाह! जैसे तू चाहे उनसे मेरी हिफ़ाज़त फ़रमा।"),
+    f:"دعا بها الغلام المؤمن في قصة أصحاب الأخدود فنجّاه الله.",ft:F("The believing boy in the story of the People of the Ditch said it, and Allah saved him.","Ashâbü'l-Uhdûd kıssasındaki mümin genç bununla dua etti ve Allah onu kurtardı.","اصحابِ اخدود کے قصے میں مومن لڑکے نے یہ دعا کی تو اللہ نے اسے نجات دی۔","असहाबुल उख़दूद के क़िस्से में मोमिन लड़के ने यह दुआ की तो अल्लाह ने उसे बचा लिया।")},
+   {...D_BISMILLAH}
+ ]},
+ {id:"anger",label:{ar:"الغضب",en:"Anger",tr:"Öfke",ur:"غصہ",hi:"ग़ुस्सा"},items:[
+   {x:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",n:1,r:["bukhari","muslim"],t:t_AUDHU,
+    f:"قال النبي ﷺ عن رجل اشتدّ غضبه: لو قالها لذهب عنه ما يجد.",ft:F("The Prophet ﷺ said of an angry man: if he said it, what he feels would leave him.","Peygamber (s.a.v.) öfkelenen bir adam için: 'Bunu söylese, hissettiği şey giderdi' buyurdu.","نبی ﷺ نے غصے میں آئے ایک شخص کے بارے میں فرمایا: اگر یہ کہہ دے تو اس کی کیفیت ختم ہو جائے۔","नबी ﷺ ने ग़ुस्से में आए एक शख़्स के बारे में फ़रमाया: अगर यह कह दे तो उसकी यह हालत ख़त्म हो जाए।")}
+ ]},
+ {id:"sick",label:{ar:"المرض والألم",en:"Illness and pain",tr:"Hastalık ve ağrı",ur:"بیماری اور درد",hi:"बीमारी और दर्द"},items:[{...RUQYAH[10]},{...RUQYAH[11]},{...RUQYAH[8]}]},
+ {id:"debt",label:{ar:"ضيق الرزق والدَّين",en:"Debt and hardship",tr:"Borç ve geçim darlığı",ur:"قرض اور تنگدستی",hi:"क़र्ज़ और तंगदस्ती"},items:[
+   {x:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",n:1,r:["tirmidhi"],
+    t:T("Allāhumma kfinī bi-halālika 'an harāmik, wa aghninī bi-fadlika 'amman siwāk.","O Allah, suffice me with what You have made lawful instead of what You have forbidden, and by Your bounty make me independent of all besides You.","Allah'ım! Helalinle beni haramından müstağni kıl, lütfunla beni senden başkasına muhtaç etme.","اے اللہ! اپنے حلال کے ذریعے مجھے اپنے حرام سے بچا کر کافی ہو جا، اور اپنے فضل سے مجھے اپنے سوا ہر ایک سے بے نیاز کر دے۔","ऐ अल्लाह! अपने हलाल के ज़रिए मुझे अपने हराम से बचाकर काफ़ी हो जा, और अपने फ़ज़्ल से मुझे अपने सिवा हर एक से बेनियाज़ कर दे।"),
+    f:"قال النبي ﷺ: لو كان عليك مثل جبلٍ دَينًا أدّاه الله عنك.",ft:F("The Prophet ﷺ said: even if you owed a mountain of debt, Allah would pay it off for you.","Peygamber (s.a.v.): 'Üzerinde dağ kadar borç olsa Allah onu senin yerine öder' buyurdu.","نبی ﷺ نے فرمایا: اگر تم پر پہاڑ کے برابر بھی قرض ہو تو اللہ اسے ادا کروا دے گا۔","नबी ﷺ ने फ़रमाया: अगर तुम पर पहाड़ के बराबर भी क़र्ज़ हो तो अल्लाह उसे अदा करवा देगा।")},
+   {...THANA[3]},{...MORNING[22]}
+ ]},
+ {id:"joy",label:{ar:"الفرح والنعمة",en:"Joy and blessings",tr:"Sevinç ve nimet",ur:"خوشی اور نعمت",hi:"ख़ुशी और नेमत"},items:[
+   {x:"الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",n:1,r:["ibnmajah"],
+    t:T("Al-hamdu lillāhi lladhī bi-ni'matihī tatimmu s-sālihāt.","Praise be to Allah, by whose grace good things are completed.","Nimetiyle iyiliklerin tamamlandığı Allah'a hamdolsun.","تمام تعریف اس اللہ کے لیے ہے جس کی نعمت سے نیک کام پورے ہوتے ہیں۔","सब तारीफ़ उस अल्लाह के लिए है जिसकी नेमत से अच्छे काम पूरे होते हैं।"),
+    f:"كان النبي ﷺ إذا رأى ما يحب قالها.",ft:F("When the Prophet ﷺ saw something he liked, he would say it.","Peygamber (s.a.v.) hoşuna giden bir şey gördüğünde bunu söylerdi.","نبی ﷺ جب کوئی پسندیدہ چیز دیکھتے تو یہ کہتے۔","नबी ﷺ जब कोई पसंदीदा चीज़ देखते तो यह कहते।")},
+   {x:"مَا شَاءَ اللَّهُ، لَا قُوَّةَ إِلَّا بِاللَّهِ",n:1,q:["kahf","39"],
+    t:T("Mā shā'a llāh, lā quwwata illā billāh.","This is what Allah has willed; there is no power except with Allah.","Maşallah; kuvvet ancak Allah'ındır.","جو اللہ نے چاہا، اللہ کے بغیر کوئی قوت نہیں۔","जो अल्लाह ने चाहा, अल्लाह के बिना कोई क़ुव्वत नहीं।"),
+    f:"تُقال عند رؤية ما يُعجبك من نعمة في نفسك أو مالك.",ft:F("Said when you see a blessing you admire in yourself or your wealth.","Kendinde veya malında hoşuna giden bir nimet gördüğünde söylenir.","اپنی جان یا مال میں کوئی پسندیدہ نعمت دیکھ کر کہا جاتا ہے۔","अपनी जान या माल में कोई पसंदीदा नेमत देखकर कहा जाता है।")}
+ ]},
+ {id:"guilt",label:{ar:"الذنب والندم",en:"Guilt and regret",tr:"Günah ve pişmanlık",ur:"گناہ اور ندامت",hi:"गुनाह और पछतावा"},items:[
+   {...MORNING[5]},
+   {x:"رَبِّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",n:100,r:["abudawud","tirmidhi"],
+    t:T("Rabbi ghfir lī, wa tub 'alayya, innaka anta t-tawwābu r-rahīm.","My Lord, forgive me and accept my repentance; You are the Accepter of repentance, the Most Merciful.","Rabbim! Beni bağışla, tövbemi kabul et; şüphesiz sen tövbeleri çok kabul eden, çok merhametli olansın.","اے میرے رب! مجھے بخش دے اور میری توبہ قبول فرما، بے شک تو ہی بہت توبہ قبول کرنے والا، نہایت رحم کرنے والا ہے۔","ऐ मेरे रब! मुझे बख़्श दे और मेरी तौबा क़बूल फ़रमा, बेशक तू ही बहुत तौबा क़बूल करने वाला, निहायत रहम करने वाला है।"),
+    f:"كان يُعدّ للنبي ﷺ في المجلس الواحد مئة مرة.",ft:F("It was counted that the Prophet ﷺ said it a hundred times in a single sitting.","Peygamber'in (s.a.v.) bunu tek bir mecliste yüz kez söylediği sayılmıştır.","ایک ہی مجلس میں نبی ﷺ کا یہ سو مرتبہ کہنا شمار کیا گیا۔","एक ही मजलिस में नबी ﷺ का यह सौ बार कहना गिना गया।")},
+   {...THANA[10]}
+ ]},
+ {id:"decision",label:{ar:"الحيرة في قرار",en:"Unsure about a decision",tr:"Bir karar karşısında tereddüt",ur:"کسی فیصلے میں تذبذب",hi:"किसी फ़ैसले में उलझन"},items:[
+   {h:"دعاء الاستخارة",x:"اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَٰذَا الْأَمْرَ (وتُسمّي حاجتك) خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي، ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَٰذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ",n:1,r:["bukhari"],
+    t:T("Allāhumma innī astakhīruka bi-'ilmik, wa astaqdiruka bi-qudratik, wa as'aluka min fadlika l-'azīm, fa-innaka taqdiru wa lā aqdir, wa ta'lamu wa lā a'lam, wa anta 'allāmu l-ghuyūb. Allāhumma in kunta ta'lamu anna hādha l-amra (…) khayrun lī fī dīnī wa ma'āshī wa 'āqibati amrī fa-qdurhu lī wa yassirhu lī thumma bārik lī fīh, wa in kunta ta'lamu anna hādha l-amra sharrun lī fī dīnī wa ma'āshī wa 'āqibati amrī fa-srifhu 'annī wa srifnī 'anh, wa qdur liya l-khayra haythu kāna thumma ardinī bih.",
+    "O Allah, I seek Your guidance through Your knowledge, and I seek ability through Your power, and I ask You of Your great bounty. For You are able and I am not, and You know and I do not, and You are the Knower of the unseen. O Allah, if You know that this matter (name it) is good for me in my religion, my livelihood and the outcome of my affairs, then decree it for me, make it easy for me, and bless me in it. And if You know that this matter is bad for me in my religion, my livelihood and the outcome of my affairs, then turn it away from me and turn me away from it, and decree for me what is good wherever it may be, then make me content with it.",
+    "Allah'ım! İlminle senden hayır diliyorum, kudretinle senden güç istiyorum ve büyük lütfundan istiyorum. Çünkü sen güç yetirirsin, ben yetiremem; sen bilirsin, ben bilmem; sen gaybları hakkıyla bilensin. Allah'ım! Eğer bu işin (ihtiyacını söyle) dinim, geçimim ve işimin sonu bakımından benim için hayırlı olduğunu biliyorsan, onu bana takdir et, kolaylaştır, sonra onu bana mübarek kıl. Eğer bu işin dinim, geçimim ve işimin sonu bakımından benim için şer olduğunu biliyorsan, onu benden, beni de ondan uzaklaştır; hayır nerede ise onu bana takdir et, sonra beni ondan razı kıl.",
+    "اے اللہ! میں تیرے علم کے ذریعے تجھ سے خیر طلب کرتا ہوں، تیری قدرت کے ذریعے تجھ سے طاقت مانگتا ہوں، اور تجھ سے تیرے بڑے فضل کا سوال کرتا ہوں۔ کیونکہ تو قدرت رکھتا ہے اور میں قدرت نہیں رکھتا، تو جانتا ہے اور میں نہیں جانتا، اور تو غیب کی باتوں کو خوب جاننے والا ہے۔ اے اللہ! اگر تو جانتا ہے کہ یہ کام (اپنی حاجت کا نام لیں) میرے دین، میری معیشت اور میرے انجامِ کار کے لحاظ سے میرے لیے بہتر ہے تو اسے میرے لیے مقدر کر دے، آسان کر دے، پھر اس میں میرے لیے برکت دے۔ اور اگر تو جانتا ہے کہ یہ کام میرے دین، میری معیشت اور میرے انجامِ کار کے لحاظ سے میرے لیے برا ہے تو اسے مجھ سے پھیر دے اور مجھے اس سے پھیر دے، اور میرے لیے بھلائی مقدر کر دے جہاں کہیں بھی ہو، پھر مجھے اس پر راضی کر دے۔",
+    "ऐ अल्लाह! मैं तेरे इल्म के ज़रिए तुझसे भलाई चाहता हूँ, तेरी क़ुदरत के ज़रिए तुझसे ताक़त मांगता हूँ, और तुझसे तेरे बड़े फ़ज़्ल का सवाल करता हूँ। क्योंकि तू क़ुदरत रखता है और मैं क़ुदरत नहीं रखता, तू जानता है और मैं नहीं जानता, और तू ग़ैब की बातों को ख़ूब जानने वाला है। ऐ अल्लाह! अगर तू जानता है कि यह काम (अपनी ज़रूरत का नाम लें) मेरे दीन, मेरी रोज़ी और मेरे अंजाम के लिहाज़ से मेरे लिए बेहतर है तो उसे मेरे लिए मुक़द्दर कर दे, आसान कर दे, फिर उसमें मेरे लिए बरकत दे। और अगर तू जानता है कि यह काम मेरे दीन, मेरी रोज़ी और मेरे अंजाम के लिहाज़ से मेरे लिए बुरा है तो उसे मुझसे फेर दे और मुझे उससे फेर दे, और मेरे लिए भलाई मुक़द्दर कर दे जहां कहीं भी हो, फिर मुझे उस पर राज़ी कर दे।"),
+    f:"يُصلّي ركعتين من غير الفريضة ثم يدعو به.",ft:F("Pray two voluntary rak'ahs, then make this supplication.","Farz dışında iki rekât namaz kılınır, sonra bu dua yapılır.","فرض کے علاوہ دو رکعت نماز پڑھ کر یہ دعا کریں۔","फ़र्ज़ के अलावा दो रकअत नमाज़ पढ़कर यह दुआ करें।")}
+ ]}
+];
+
 const SECTIONS=[
   {id:"morning",daily:true,items:MORNING},
   {id:"evening",daily:true,items:EVENING},
   {id:"sleep",daily:true,items:SLEEP},
   {id:"prayer",daily:false,items:PRAYER},
   {id:"dhikr",daily:true,items:DHIKR},
+  {id:"feel",feel:true,items:[]},
   {id:"thana",daily:false,items:THANA},
   {id:"umrah",custom:true,items:[]},
   {id:"ruqyah",daily:false,items:RUQYAH}
@@ -901,6 +1012,108 @@ function umrahSummary(){
   document.getElementById("finish").hidden=true;
 }
 
+/* ============ بماذا تشعر؟ (العرض) ============ */
+let feelSel=null;
+function renderFeelChips(list){
+  const box=document.createElement("div");box.className="feel-chips";
+  FEELINGS.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=f.label[lang];
+    b.setAttribute("aria-pressed",String(f.id===feelSel));b.onclick=()=>{feelSel=(feelSel===f.id?null:f.id);render()};box.appendChild(b)});
+  list.appendChild(box);
+  if(!feelSel){const p=document.createElement("p");p.className="feel-prompt";p.textContent=FEEL_PROMPT[lang];list.appendChild(p);return null}
+  const f=FEELINGS.find(x=>x.id===feelSel);
+  return {id:"feel-"+f.id,daily:false,items:f.items,label:f.label[lang]};
+}
+
+/* ============ مشاركة الذكر كصورة ============ */
+const SHARE_URL="anaselsolia.github.io/adhkar";
+const SHARE_UI={
+ ar:{btn:"مشاركة كصورة",share:"مشاركة",save:"حفظ الصورة",close:"إغلاق",hint:"إن لم يعمل زر الحفظ، اضغط مطوّلًا على الصورة لحفظها.",making:"جارٍ تجهيز الصورة…",fail:"تعذّر تجهيز الصورة، حاول مرة أخرى."},
+ en:{btn:"Share as image",share:"Share",save:"Save image",close:"Close",hint:"If saving doesn't work, long-press the image to save it.",making:"Preparing the image…",fail:"Couldn't prepare the image. Please try again."},
+ tr:{btn:"Görsel olarak paylaş",share:"Paylaş",save:"Görseli kaydet",close:"Kapat",hint:"Kaydetme çalışmazsa görsele uzun basarak kaydedebilirsin.",making:"Görsel hazırlanıyor…",fail:"Görsel hazırlanamadı, tekrar dene."},
+ ur:{btn:"تصویر کے طور پر شیئر کریں",share:"شیئر کریں",save:"تصویر محفوظ کریں",close:"بند کریں",hint:"اگر محفوظ کرنے کا بٹن کام نہ کرے تو تصویر کو دیر تک دبا کر محفوظ کریں۔",making:"تصویر تیار ہو رہی ہے…",fail:"تصویر تیار نہیں ہو سکی، دوبارہ کوشش کریں۔"},
+ hi:{btn:"तस्वीर के रूप में शेयर करें",share:"शेयर करें",save:"तस्वीर सेव करें",close:"बंद करें",hint:"अगर सेव बटन काम न करे तो तस्वीर को देर तक दबाकर सेव करें।",making:"तस्वीर तैयार हो रही है…",fail:"तस्वीर तैयार नहीं हो सकी, दोबारा कोशिश करें।"}
+};
+const CV_UI={ar:'"IBM Plex Sans Arabic", sans-serif',en:'"IBM Plex Sans", sans-serif',tr:'"IBM Plex Sans", sans-serif',ur:'"Noto Naskh Arabic", serif',hi:'"Noto Sans Devanagari", sans-serif'};
+const CV_MEAN={en:'"IBM Plex Sans", sans-serif',tr:'"IBM Plex Sans", sans-serif',ur:'"Noto Nastaliq Urdu", "Noto Naskh Arabic", serif',hi:'"Noto Sans Devanagari", sans-serif'};
+function cvWrap(g,text,maxW){
+  const out=[];
+  String(text).split("\n").forEach(par=>{
+    if(!par.trim()){out.push("");return}
+    let line="";
+    par.split(/\s+/).forEach(w=>{const t=line?line+" "+w:w;if(!line||g.measureText(t).width<=maxW)line=t;else{out.push(line);line=w}});
+    if(line)out.push(line);
+  });
+  return out;
+}
+function cvStar(g,cx,cy,R){g.beginPath();for(const rot of [0,45]){for(let k=0;k<4;k++){const a=(45+k*90+rot)*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);if(k)g.lineTo(x,y);else g.moveTo(x,y)}g.closePath()}g.fill()}
+function cvRound(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+async function makeShareImage(it,label){
+  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  const tr=trans(it),mean=lang!=="ar"?(tr[lang]||""):"";
+  try{await Promise.all([
+    document.fonts.load('64px "Amiri"',it.x),document.fonts.load('700 56px "Reem Kufi"',"ورد الأذكار"),
+    document.fonts.load('600 40px '+CV_UI[lang],label||"a"),document.fonts.load('30px "IBM Plex Sans"',SHARE_URL),
+    mean?document.fonts.load('36px '+CV_MEAN[lang],mean.slice(0,80)):Promise.resolve()])}catch(e){}
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#0D2924");bg.addColorStop(1,"#1A5246");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(214,170,92,0.07)";
+  for(let row=0,y=-40;y<H+80;row++,y+=150)for(let x=(row%2?75:0)-40;x<W+80;x+=150)cvStar(g,x,y,34);
+  cvRound(g,70,120,W-140,H-360,40);g.fillStyle="rgba(8,26,23,0.6)";g.fill();g.strokeStyle="rgba(214,170,92,0.6)";g.lineWidth=3;g.stroke();
+  const rtlUI=lang==="ar"||lang==="ur";g.textAlign="center";g.textBaseline="alphabetic";
+  if(label){g.direction=rtlUI?"rtl":"ltr";g.font='600 40px '+CV_UI[lang];g.fillStyle="#D6AA5C";g.fillText(label,W/2,230)}
+  g.fillStyle="#D6AA5C";cvStar(g,W/2,282,13);
+  const top=340,bottom=H-400,avail=bottom-top,maxW=W-260,mK=lang==="ur"?2.0:1.5;
+  let arS=68,mS=36,arL=[],mL=[],useMean=!!mean;
+  const measure=()=>{g.direction="rtl";g.font=arS+'px "Amiri", "Noto Naskh Arabic", serif';arL=cvWrap(g,it.x,maxW);let h=arL.length*arS*1.8;
+    if(useMean){g.direction=lang==="ur"?"rtl":"ltr";g.font=mS+'px '+CV_MEAN[lang];mL=cvWrap(g,mean,maxW);h+=56+mL.length*mS*mK}return h};
+  let fitted=false;
+  for(let pass=0;pass<2&&!fitted;pass++){
+    for(arS=68;arS>=30&&!fitted;arS-=2){
+      if(useMean){for(mS=Math.min(36,Math.round(arS*0.56));mS>=22;mS-=2){if(measure()<=avail){fitted=true;break}}}
+      else if(measure()<=avail)fitted=true;
+      if(fitted)break;
+    }
+    if(!fitted)useMean=false;
+  }
+  if(!fitted){arS=30;}
+  const total=measure();
+  let y=top+Math.max(0,(avail-total)/2);
+  g.direction="rtl";g.font=arS+'px "Amiri", "Noto Naskh Arabic", serif';g.fillStyle="#F4EFE3";
+  const arLH=arS*1.8;
+  for(const ln of arL){if(y+arLH>bottom+arLH*0.3)break;if(ln)g.fillText(ln,W/2,y+arLH*0.7);y+=arLH}
+  if(useMean){
+    y+=28;g.fillStyle="rgba(214,170,92,0.7)";g.fillRect(W/2-60,y-2,120,3);y+=28;
+    g.direction=lang==="ur"?"rtl":"ltr";g.font=mS+'px '+CV_MEAN[lang];g.fillStyle="rgba(244,239,227,0.8)";
+    const mLH=mS*mK;for(const ln of mL){if(ln)g.fillText(ln,W/2,y+mLH*0.72);y+=mLH}
+  }
+  const src=[(it.q||it.r)?srcText(it):"",it.n>1?"×"+num(it.n):""].filter(Boolean).join("  ·  ");
+  if(src){g.direction=rtlUI?"rtl":"ltr";g.font='28px '+CV_UI[lang];g.fillStyle="#D6AA5C";g.fillText(src,W/2,H-320)}
+  g.direction="rtl";g.font='700 58px "Reem Kufi", "Amiri", serif';g.fillStyle="#F4EFE3";g.fillText("ورد الأذكار",W/2,H-140);
+  g.direction="ltr";g.font='30px "IBM Plex Sans", sans-serif';g.fillStyle="rgba(244,239,227,0.65)";g.fillText(SHARE_URL,W/2,H-88);
+  return await new Promise(r=>cv.toBlob(r,"image/png"));
+}
+let shareUrlObj=null;
+async function openShare(it,label){
+  const S=SHARE_UI[lang],sheet=document.getElementById("sheet"),img=document.getElementById("sheet-img"),
+    sh=document.getElementById("sh-share"),sv=document.getElementById("sh-save"),st=document.getElementById("sheet-status");
+  st.textContent=S.making;img.hidden=true;sh.hidden=true;sv.hidden=true;
+  sh.textContent=S.share;sv.textContent=S.save;document.getElementById("sh-close").textContent=S.close;document.getElementById("sheet-hint").textContent=S.hint;
+  sheet.hidden=false;
+  let blob=null;try{blob=await makeShareImage(it,label)}catch(e){}
+  if(!blob){st.textContent=S.fail;return}
+  if(shareUrlObj)URL.revokeObjectURL(shareUrlObj);
+  shareUrlObj=URL.createObjectURL(blob);
+  img.src=shareUrlObj;img.alt=label||"";img.hidden=false;st.textContent="";
+  sv.href=shareUrlObj;sv.hidden=false;
+  try{
+    const file=new File([blob],"wird-adhkar.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){sh.hidden=false;sh.onclick=()=>{navigator.share({files:[file],text:"https://"+SHARE_URL+"/"}).catch(()=>{})}}
+  }catch(e){}
+}
+function closeShare(){document.getElementById("sheet").hidden=true}
+document.getElementById("sh-close").onclick=closeShare;
+document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeShare()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeShare()});
+
 function render(){
   const id=(location.hash||"").slice(1);
   cur=SECTIONS.find(s=>s.id===id)||SECTIONS.find(s=>s.id===defaultSection());
@@ -911,9 +1124,15 @@ function render(){
   document.getElementById("sec-title").textContent=SEC_UI[cur.id][lang][1];
   document.getElementById("sec-hint").textContent=SEC_UI[cur.id][lang][2];
   const list=document.getElementById("list");list.innerHTML="";
-  const rbtn=document.getElementById("reset");rbtn.textContent=UI[lang].reset;rbtn.dataset.armed="";
+  const rbtn=document.getElementById("reset");rbtn.textContent=UI[lang].reset;rbtn.dataset.armed="";rbtn.hidden=false;
   if(cur.custom){renderUmrah(list);return}
   releaseWake();
+  if(cur.feel){
+    const fsec=renderFeelChips(list);
+    if(!fsec){rbtn.hidden=true;document.getElementById("stat").textContent="";document.getElementById("bar").style.width="0";document.getElementById("finish").hidden=true;return}
+    cur=fsec;
+  }
+  const secName=cur.label||SEC_UI[cur.id][lang][1];
   const u=UI[lang];
   cur.items.forEach((it,i)=>{
     const tr=trans(it);
@@ -926,10 +1145,11 @@ function render(){
     card.innerHTML=`${head?`<h3>${esc(head)}</h3>`:""}<p class="txt" lang="ar" dir="rtl">${esc(it.x)}</p>`+
       (tl?`<p class="tl" lang="${lang}-Latn" dir="ltr">${esc(tl)}</p>`:"")+
       (mean?`<p class="mean" lang="${lang}" dir="${lang==="ur"?"rtl":"ltr"}">${esc(mean)}</p>`:"")+
-      `<div class="foot"><div class="meta">${it.q||it.r?`<div>${esc(srcText(it))}</div>`:""}${fadl?`<details><summary>${esc(u.fadl)}</summary><p>${esc(fadl)}</p></details>`:""}</div>
+      `<div class="foot"><div class="meta">${it.q||it.r?`<div>${esc(srcText(it))}</div>`:""}${fadl?`<details><summary>${esc(u.fadl)}</summary><p>${esc(fadl)}</p></details>`:""}<button class="share" type="button">${esc(SHARE_UI[lang].btn)}</button></div>
       <button class="count" type="button" aria-label="${esc(u.count)}"><svg viewBox="0 0 62 62"><circle class="trk" cx="31" cy="31" r="${R}"/><circle class="prg" cx="31" cy="31" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span></span></button></div>`;
     card.querySelector(".txt").onclick=()=>tap(i);
     card.querySelector(".count").onclick=()=>tap(i);
+    card.querySelector(".share").onclick=()=>openShare(it,head||secName);
     list.appendChild(card);
     paint(i);
   });
