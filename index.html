@@ -102,6 +102,60 @@ button:focus-visible,.tab:focus-visible,summary:focus-visible,select:focus-visib
 .sh-primary{background:var(--pine);color:var(--surface);border:none}
 .sh-btn{background:none;border:1px solid var(--line);color:var(--ink)}
 .sheet-hint,.sheet-status{margin:0;color:var(--muted);font-size:.82rem;text-align:center}
+/* التاريخ الهجري */
+.hijri{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.hj-date{font-size:.85rem;color:var(--muted)}
+.occ{background:var(--surface);border:1px solid var(--brass);border-radius:14px;padding:12px 14px}
+.occ-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.occ-top b{color:var(--brass);font-size:.95rem}
+.occ-x{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;padding:0 4px}
+.occ-ar{font-family:var(--f-text);font-size:calc(var(--size)*.85);line-height:1.9;margin:6px 0 0;text-align:right}
+.occ-mean{margin:4px 0 0;opacity:.88}
+.occ-note{margin:6px 0 0;color:var(--muted);font-size:.85rem}
+html[lang="ur"] .occ-mean{font-family:var(--f-urdu);line-height:2.2}
+html[lang="hi"] .occ-mean{font-family:var(--f-hindi)}
+.sec-side .reset{display:block;margin-inline-start:auto}
+/* وضع الحفظ */
+.linkbtn{display:inline-block;margin-top:6px;margin-inline-start:14px;background:none;border:none;padding:2px 0;color:var(--pine);font:500 .85rem var(--f-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mw.h{color:transparent;background:var(--pine-soft);border-radius:4px;cursor:pointer}
+.memo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.memo-bar button{font:500 .85rem var(--f-ui);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.memo-bar button:disabled{opacity:.45;cursor:default}
+.memo-hint{font-size:.8rem;color:var(--muted);flex-basis:100%}
+/* الأسماء الحسنى */
+.asma-today{text-align:center}
+.asma-name{font-family:var(--f-text);font-size:calc(var(--size)*1.8);color:var(--pine);margin:4px 0;line-height:1.6}
+.asma-today .tl{text-align:center}
+.asma-mean{font-size:1.05rem;margin:6px 0 0}
+.asma-mean-ar{font-family:var(--f-text);font-size:1.1rem;color:var(--muted);margin:4px 0 0}
+html[lang="ur"] .asma-mean{font-family:var(--f-urdu);line-height:2.2}
+html[lang="hi"] .asma-mean{font-family:var(--f-hindi)}
+.asma-hadith,.asma-note,.duas-intro{color:var(--muted);font-size:.88rem;text-align:center;margin:4px auto;max-width:60ch}
+.asma-head{font:600 1rem var(--f-ui);margin:14px 0 0;color:var(--ink)}
+.asma-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.asma-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.asma-item.is-today{border-color:var(--brass)}
+.asma-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-family:var(--f-text);font-size:1.15rem}
+.asma-item summary::-webkit-details-marker{display:none}
+.asma-n{font:500 .75rem var(--f-ui);color:var(--brass);min-width:1.6em}
+.asma-item p{margin:6px 0 0;font-size:.85rem}
+.asma-item .tl{font-size:.8rem;text-align:start}
+html[lang="ur"] .asma-item p:not(.tl){font-family:var(--f-urdu);line-height:2.1}
+html[lang="hi"] .asma-item p:not(.tl){font-family:var(--f-hindi)}
+/* دعواتي */
+.duas-form{display:flex;gap:8px;align-items:flex-end}
+.duas-form textarea{flex:1;min-width:0;font:400 1rem var(--f-ui);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.dua-text{margin:0;font-size:1.05rem;white-space:pre-line}
+.dua-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:.82rem}
+.dua-actions{display:flex;gap:6px}
+.dua-actions button{padding:7px 12px;font-size:.85rem}
+.dua-item.is-ans{border-color:var(--brass)}
+.dua-item.is-ans .dua-text::before{content:"✓ ";color:var(--brass)}
+/* ادعُ لغيرك */
+.oth-form{display:flex;flex-direction:column;gap:10px}
+.oth-form input{font:400 1.05rem var(--f-ui);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.oth-g{max-width:280px}
+.oth-make{align-self:center;padding:12px 28px;font-size:1rem}
 /* عدّاد العمرة */
 .umrah{display:flex;flex-direction:column;align-items:center;gap:16px}
 .seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;width:100%;max-width:380px}
@@ -162,11 +216,12 @@ html[lang="hi"] .g-mean{font-family:var(--f-hindi)}
     <div class="tablist" role="tablist" id="tabs"></div>
     <div class="bar"><i id="bar"></i></div>
   </nav>
+  <div class="hijri" id="hijri" hidden></div>
 
   <section>
     <div class="sec-head">
       <div><h2 id="sec-title"></h2><p id="sec-hint"></p></div>
-      <div class="sec-side"><div class="stat" id="stat"></div><button class="reset" id="reset" type="button"></button></div>
+      <div class="sec-side"><div class="stat" id="stat"></div><button class="reset" id="reset" type="button"></button><button class="reset" id="share-wird" type="button" hidden></button></div>
     </div>
     <div class="list" id="list"></div>
     <div class="finish" id="finish" hidden></div>
@@ -208,6 +263,9 @@ const SEC_UI={
   dhikr:{ar:["أذكار","أذكار في أي وقت","وِرد يومي يُقال في أي وقت من اليوم"],en:["Dhikr","Daily Dhikr","A daily wird you can say at any time of day"],tr:["Zikir","Günlük Zikir","Günün herhangi bir vaktinde okunabilen günlük vird"],ur:["اذکار","کسی بھی وقت کے اذکار","روزانہ کا ورد جو دن میں کسی بھی وقت پڑھا جا سکتا ہے"],hi:["अज़कार","किसी भी वक़्त के अज़कार","रोज़ाना का विर्द जो दिन में किसी भी वक़्त पढ़ा जा सकता है"]},
   thana:{ar:["أدعية الثناء","أدعية الثناء على الله","ثناء على الله بما أثنى به على نفسه وبما علّمه النبي ﷺ"],en:["Praise","Praising Allah","Praising Allah with the words He and His Prophet ﷺ taught"],tr:["Sena","Allah'a Sena Duaları","Allah'ı, kendisinin ve Peygamber'inin (s.a.v.) öğrettiği sözlerle övmek"],ur:["ثنا","اللہ کی ثنا کی دعائیں","اللہ کی ثنا ان الفاظ سے جو اس نے اور اس کے نبی ﷺ نے سکھائے"],hi:["सना","अल्लाह की सना की दुआएं","अल्लाह की सना उन अलफ़ाज़ से जो उसने और उसके नबी ﷺ ने सिखाए"]},
   feel:{ar:["بماذا تشعر؟","بماذا تشعر؟","أدعية ثابتة عن النبي ﷺ لكل حال من أحوال القلب"],en:["How do you feel?","How do you feel?","Authentic supplications for every state of the heart"],tr:["Nasıl hissediyorsun?","Nasıl hissediyorsun?","Kalbin her hâli için Peygamber'den (s.a.v.) sahih dualar"],ur:["کیسا محسوس کر رہے ہیں؟","آپ کیسا محسوس کر رہے ہیں؟","دل کی ہر کیفیت کے لیے نبی ﷺ سے ثابت دعائیں"],hi:["कैसा महसूस कर रहे हैं?","आप कैसा महसूस कर रहे हैं?","दिल की हर कैफ़ियत के लिए नबी ﷺ से साबित दुआएं"]},
+  others:{ar:["ادعُ لغيرك","ادعُ لغيرك","اكتب اسم من تحب، واختر الدعاء، ثم شارك البطاقة"],en:["Pray for someone","Pray for someone","Write the name of someone you love, choose the dua, then share the card"],tr:["Birine dua et","Birine dua et","Sevdiğin birinin adını yaz, duayı seç ve kartı paylaş"],ur:["کسی کے لیے دعا","کسی کے لیے دعا","اپنے کسی پیارے کا نام لکھیں، دعا چنیں، پھر کارڈ شیئر کریں"],hi:["किसी के लिए दुआ","किसी के लिए दुआ","अपने किसी प्यारे का नाम लिखें, दुआ चुनें, फिर कार्ड शेयर करें"]},
+  duas:{ar:["دعواتي","دعواتي","سجّل ما تدعو به، وعلّم عليه حين يستجيب الله. لا يراها أحد غيرك."],en:["My duas","My duas","Write down what you pray for, and mark it when Allah answers. Only you can see this."],tr:["Dualarım","Dualarım","Ettiğin duaları yaz, Allah kabul edince işaretle. Bunu senden başka kimse görmez."],ur:["میری دعائیں","میری دعائیں","جو دعائیں آپ مانگتے ہیں لکھیں، اور جب اللہ قبول فرمائے تو نشان لگائیں۔ یہ صرف آپ دیکھ سکتے ہیں۔"],hi:["मेरी दुआएं","मेरी दुआएं","जो दुआएं आप मांगते हैं लिखें, और जब अल्लाह क़बूल फ़रमाए तो निशान लगाएं। यह सिर्फ़ आप देख सकते हैं।"]},
+  asma:{ar:["الأسماء الحسنى","الأسماء الحسنى","اسمٌ كل يوم مع معناه، والأسماء التسعة والتسعون كاملة"],en:["Names of Allah","The Names of Allah","One name each day with its meaning, plus all ninety-nine names"],tr:["Esmâü'l-Hüsnâ","Esmâü'l-Hüsnâ","Her gün bir isim ve anlamı, ayrıca doksan dokuz ismin tamamı"],ur:["اسمائے حسنیٰ","اسمائے حسنیٰ","ہر روز ایک نام اور اس کا معنی، اور تمام ننانوے نام"],hi:["अस्मा-उल-हुस्ना","अस्मा-उल-हुस्ना","हर दिन एक नाम और उसका मतलब, और सभी निन्यानवे नाम"]},
   umrah:{ar:["العمرة","عدّاد العمرة","اضغط الزر الكبير كلما أكملت شوطًا، ويبقى العدد محفوظًا حتى لو أغلقت التطبيق"],en:["Umrah","Umrah Counter","Tap the big button each time you finish a round. The count stays saved even if you close the app."],tr:["Umre","Umre Sayacı","Her şavtı bitirdiğinde büyük düğmeye dokun. Uygulamayı kapatsan bile sayı kayıtlı kalır."],ur:["عمرہ","عمرہ کاؤنٹر","ہر چکر مکمل ہونے پر بڑا بٹن دبائیں۔ ایپ بند کرنے پر بھی گنتی محفوظ رہتی ہے۔"],hi:["उमरा","उमरा काउंटर","हर चक्कर पूरा होने पर बड़ा बटन दबाएं। ऐप बंद करने पर भी गिनती सेव रहती है।"]},
   ruqyah:{ar:["الرقية","الرقية الشرعية","يقرؤها المسلم على نفسه أو على المريض، مع النفث ووضع اليد على موضع الألم"],en:["Ruqyah","Ruqyah (Healing Recitation)","Recite over yourself or the sick, blowing gently and placing your hand where it hurts"],tr:["Rukye","Şer'î Rukye","Kendine veya hastaya okunur; hafifçe üflenir ve el ağrıyan yere konur"],ur:["رقیہ","شرعی رقیہ (دم)","اپنے اوپر یا مریض پر پڑھیں، ہلکا سا پھونکیں اور درد کی جگہ پر ہاتھ رکھیں"],hi:["रुक़्या", "शरई रुक़्या (दम)", "अपने ऊपर या मरीज़ पर पढ़ें, हल्का सा फूंकें और दर्द की जगह पर हाथ रखें"]}
 };
@@ -840,8 +898,11 @@ const SECTIONS=[
   {id:"prayer",daily:false,items:PRAYER},
   {id:"dhikr",daily:true,items:DHIKR},
   {id:"feel",feel:true,items:[]},
+  {id:"others",custom:true,view:"others",items:[]},
+  {id:"duas",custom:true,view:"duas",items:[]},
+  {id:"asma",custom:true,view:"asma",items:[]},
   {id:"thana",daily:false,items:THANA},
-  {id:"umrah",custom:true,items:[]},
+  {id:"umrah",custom:true,view:"umrah",items:[]},
   {id:"ruqyah",daily:false,items:RUQYAH}
 ];
 
@@ -1092,13 +1153,13 @@ async function makeShareImage(it,label){
   return await new Promise(r=>cv.toBlob(r,"image/png"));
 }
 let shareUrlObj=null;
-async function openShare(it,label){
+async function openShare(it,label,maker){
   const S=SHARE_UI[lang],sheet=document.getElementById("sheet"),img=document.getElementById("sheet-img"),
     sh=document.getElementById("sh-share"),sv=document.getElementById("sh-save"),st=document.getElementById("sheet-status");
   st.textContent=S.making;img.hidden=true;sh.hidden=true;sv.hidden=true;
   sh.textContent=S.share;sv.textContent=S.save;document.getElementById("sh-close").textContent=S.close;document.getElementById("sheet-hint").textContent=S.hint;
   sheet.hidden=false;
-  let blob=null;try{blob=await makeShareImage(it,label)}catch(e){}
+  let blob=null;try{blob=await (maker?maker():makeShareImage(it,label))}catch(e){}
   if(!blob){st.textContent=S.fail;return}
   if(shareUrlObj)URL.revokeObjectURL(shareUrlObj);
   shareUrlObj=URL.createObjectURL(blob);
@@ -1114,7 +1175,372 @@ document.getElementById("sh-close").onclick=closeShare;
 document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeShare()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeShare()});
 
+/* ============ الأسماء الحسنى: [الاسم، النطق، المعنى بالعربية، en، tr، ur، hi] ============ */
+const ASMA=[
+["الرَّحْمَٰنُ","Ar-Rahmān","ذو الرحمة الواسعة التي وسعت كل شيء","The Most Gracious","Rahmeti her şeyi kuşatan","نہایت مہربان","बहुत मेहरबान"],
+["الرَّحِيمُ","Ar-Rahīm","الرحيم بعباده المؤمنين","The Most Merciful","Müminlere çok merhametli","نہایت رحم کرنے والا","निहायत रहम करने वाला"],
+["الْمَلِكُ","Al-Malik","المالك لكل شيء المتصرّف فيه","The King","Her şeyin sahibi ve hükümdarı","بادشاہ","बादशाह"],
+["الْقُدُّوسُ","Al-Quddūs","المنزّه عن كل نقص","The Most Holy","Her eksiklikten uzak","نہایت پاک","बहुत पाक"],
+["السَّلَامُ","As-Salām","السالم من كل عيب، ومصدر السلام","The Source of Peace","Her kusurdan salim, esenlik veren","سلامتی والا","सलामती वाला"],
+["الْمُؤْمِنُ","Al-Mu'min","المصدّق رسلَه، الذي يؤمّن خلقه","The Granter of Security","Güven veren","امن دینے والا","अमन देने वाला"],
+["الْمُهَيْمِنُ","Al-Muhaymin","الرقيب الحافظ لكل شيء","The Guardian","Her şeyi gözetip koruyan","نگہبان","निगहबान"],
+["الْعَزِيزُ","Al-'Azīz","الغالب الذي لا يُغلَب","The Almighty","Mağlup edilemeyen","غالب، زبردست","ग़ालिब, ज़बरदस्त"],
+["الْجَبَّارُ","Al-Jabbār","القاهر لخلقه، الذي يجبر الكسير","The Compeller","Dilediğini yaptıran, kırığı onaran","زبردست، ٹوٹے دلوں کو جوڑنے والا","ज़बरदस्त, टूटे दिलों को जोड़ने वाला"],
+["الْمُتَكَبِّرُ","Al-Mutakabbir","المتعالي عن صفات الخلق","The Supreme in Greatness","Büyüklükte eşsiz","بڑائی والا","बड़ाई वाला"],
+["الْخَالِقُ","Al-Khāliq","الموجِد للأشياء من العدم","The Creator","Yoktan yaratan","پیدا کرنے والا","पैदा करने वाला"],
+["الْبَارِئُ","Al-Bāri'","المُبدع للخلق بلا عيب","The Originator","Kusursuz yaratan","ٹھیک ٹھیک بنانے والا","ठीक-ठीक बनाने वाला"],
+["الْمُصَوِّرُ","Al-Musawwir","المعطي كل مخلوق صورته","The Fashioner","Şekil veren","صورت بنانے والا","सूरत बनाने वाला"],
+["الْغَفَّارُ","Al-Ghaffār","كثير المغفرة","The Ever-Forgiving","Çok bağışlayan","بہت بخشنے والا","बहुत बख़्शने वाला"],
+["الْقَهَّارُ","Al-Qahhār","الغالب لكل شيء","The Subduer","Her şeye galip","سب پر غالب","सब पर ग़ालिब"],
+["الْوَهَّابُ","Al-Wahhāb","كثير العطاء بلا عِوض","The Bestower","Karşılıksız bol veren","بے حساب عطا کرنے والا","बेहिसाब अता करने वाला"],
+["الرَّزَّاقُ","Ar-Razzāq","المتكفّل بأرزاق الخلق","The Provider","Rızık veren","رزق دینے والا","रोज़ी देने वाला"],
+["الْفَتَّاحُ","Al-Fattāh","الذي يفتح أبواب الرحمة ويحكم بالحق","The Opener","Hayır kapılarını açan","کھولنے والا، فیصلہ کرنے والا","खोलने वाला, फ़ैसला करने वाला"],
+["الْعَلِيمُ","Al-'Alīm","الذي أحاط علمه بكل شيء","The All-Knowing","Her şeyi bilen","سب کچھ جاننے والا","सब कुछ जानने वाला"],
+["الْقَابِضُ","Al-Qābid","الذي يقبض الرزق بحكمته","The Withholder","Dilediğine daraltan","تنگ کرنے والا","तंग करने वाला"],
+["الْبَاسِطُ","Al-Bāsit","الذي يبسط الرزق لمن يشاء","The Expander","Dilediğine genişleten","کشادہ کرنے والا","कुशादा करने वाला"],
+["الْخَافِضُ","Al-Khāfid","الذي يخفض المتكبرين","The Abaser","Alçaltan","پست کرنے والا","नीचा करने वाला"],
+["الرَّافِعُ","Ar-Rāfi'","الذي يرفع المؤمنين بالطاعة","The Exalter","Yükselten","بلند کرنے والا","बुलंद करने वाला"],
+["الْمُعِزُّ","Al-Mu'izz","الذي يُعزّ من يشاء","The Giver of Honour","İzzet veren","عزت دینے والا","इज़्ज़त देने वाला"],
+["الْمُذِلُّ","Al-Mudhill","الذي يُذلّ من يشاء","The Humiliator","Zillete düşüren","ذلت دینے والا","ज़िल्लत देने वाला"],
+["السَّمِيعُ","As-Samī'","الذي يسمع كل شيء","The All-Hearing","Her şeyi işiten","سب کچھ سننے والا","सब कुछ सुनने वाला"],
+["الْبَصِيرُ","Al-Basīr","الذي يرى كل شيء","The All-Seeing","Her şeyi gören","سب کچھ دیکھنے والا","सब कुछ देखने वाला"],
+["الْحَكَمُ","Al-Hakam","الحاكم بين عباده بالعدل","The Judge","Hükmeden","فیصلہ کرنے والا","फ़ैसला करने वाला"],
+["الْعَدْلُ","Al-'Adl","الذي لا يظلم أحدًا","The Utterly Just","Mutlak adil","عدل کرنے والا","इंसाफ़ करने वाला"],
+["اللَّطِيفُ","Al-Latīf","الرفيق بعباده، العالم بدقائق الأمور","The Subtle, the Kind","Lütufkâr, en ince işleri bilen","باریک بین، مہربان","बारीकबीं, मेहरबान"],
+["الْخَبِيرُ","Al-Khabīr","العالم ببواطن الأمور","The All-Aware","Her şeyden haberdar","باخبر","बाख़बर"],
+["الْحَلِيمُ","Al-Halīm","الذي لا يعجل بالعقوبة","The Forbearing","Cezada acele etmeyen","بردبار","बुर्दबार"],
+["الْعَظِيمُ","Al-'Azīm","ذو العظمة والجلال","The Magnificent","Pek büyük","عظمت والا","अज़मत वाला"],
+["الْغَفُورُ","Al-Ghafūr","الذي يغفر الذنوب ويسترها","The All-Forgiving","Günahları bağışlayan","بخشنے والا","बख़्शने वाला"],
+["الشَّكُورُ","Ash-Shakūr","الذي يُثيب على القليل بالكثير","The Appreciative","Az amele çok karşılık veren","قدر دان","क़द्रदान"],
+["الْعَلِيُّ","Al-'Aliyy","العالي فوق خلقه","The Most High","Pek yüce","بلند","बुलंद"],
+["الْكَبِيرُ","Al-Kabīr","الذي كل شيء دونه","The Most Great","Pek büyük","سب سے بڑا","सबसे बड़ा"],
+["الْحَفِيظُ","Al-Hafīz","الحافظ لكل شيء","The Preserver","Koruyan","حفاظت کرنے والا","हिफ़ाज़त करने वाला"],
+["الْمُقِيتُ","Al-Muqīt","المتكفّل بأقوات الخلق","The Nourisher","Gıda veren, gözeten","روزی پہنچانے والا","रोज़ी पहुंचाने वाला"],
+["الْحَسِيبُ","Al-Hasīb","الكافي، والمحاسب لعباده","The Reckoner","Yeten ve hesaba çeken","کافی، حساب لینے والا","काफ़ी, हिसाब लेने वाला"],
+["الْجَلِيلُ","Al-Jalīl","ذو الجلال والعظمة","The Majestic","Celal sahibi","جلال والا","जलाल वाला"],
+["الْكَرِيمُ","Al-Karīm","كثير الخير والعطاء","The Generous","Cömert","کرم والا","करम वाला"],
+["الرَّقِيبُ","Ar-Raqīb","المطّلع على كل شيء","The Watchful","Gözetleyen","نگرانی کرنے والا","निगरानी करने वाला"],
+["الْمُجِيبُ","Al-Mujīb","الذي يجيب دعاء من دعاه","The Responsive","Duaları kabul eden","دعا قبول کرنے والا","दुआ क़बूल करने वाला"],
+["الْوَاسِعُ","Al-Wāsi'","الواسع الفضل والعلم","The All-Encompassing","Lütfu ve ilmi geniş","وسعت والا","वुसअत वाला"],
+["الْحَكِيمُ","Al-Hakīm","الذي يضع الأشياء في مواضعها","The All-Wise","Hikmet sahibi","حکمت والا","हिकमत वाला"],
+["الْوَدُودُ","Al-Wadūd","المحبّ لعباده الصالحين، المحبوب لهم","The Loving","Seven ve sevilen","محبت کرنے والا","मोहब्बत करने वाला"],
+["الْمَجِيدُ","Al-Majīd","الواسع الكرم والمجد","The Glorious","Şanı yüce","بزرگی والا","बुज़ुर्गी वाला"],
+["الْبَاعِثُ","Al-Bā'ith","الذي يبعث الخلق بعد الموت","The Resurrector","Ölüleri dirilten","دوبارہ اٹھانے والا","दोबारा उठाने वाला"],
+["الشَّهِيدُ","Ash-Shahīd","الحاضر الذي لا يغيب عنه شيء","The Witness","Her şeye şahit","گواہ","गवाह"],
+["الْحَقُّ","Al-Haqq","الثابت الذي لا شك فيه","The Truth","Varlığı gerçek olan","حق","हक़"],
+["الْوَكِيلُ","Al-Wakīl","الكفيل بأمور خلقه","The Trustee","Kendisine güvenilen","کارساز","कारसाज़"],
+["الْقَوِيُّ","Al-Qawiyy","تامّ القدرة","The All-Strong","Pek güçlü","طاقتور","ताक़तवर"],
+["الْمَتِينُ","Al-Matīn","شديد القوة","The Firm","Sarsılmaz güç sahibi","مضبوط قوت والا","मज़बूत क़ुव्वत वाला"],
+["الْوَلِيُّ","Al-Waliyy","الناصر لأوليائه","The Protecting Friend","Dost ve yardımcı","دوست، مددگار","दोस्त, मददगार"],
+["الْحَمِيدُ","Al-Hamīd","المحمود على كل حال","The Praiseworthy","Övülmeye layık","قابلِ تعریف","तारीफ़ के लायक़"],
+["الْمُحْصِي","Al-Muhsī","الذي أحصى كل شيء عددًا","The Accounter","Her şeyi sayan","شمار کرنے والا","गिनती करने वाला"],
+["الْمُبْدِئُ","Al-Mubdi'","الذي بدأ الخلق","The Originator of Creation","İlk defa yaratan","پہلی بار پیدا کرنے والا","पहली बार पैदा करने वाला"],
+["الْمُعِيدُ","Al-Mu'īd","الذي يعيد الخلق بعد فنائه","The Restorer","Yeniden yaratan","دوبارہ پیدا کرنے والا","दोबारा पैदा करने वाला"],
+["الْمُحْيِي","Al-Muhyī","الذي يُحيي الموتى","The Giver of Life","Hayat veren","زندگی دینے والا","ज़िंदगी देने वाला"],
+["الْمُمِيتُ","Al-Mumīt","الذي يقدّر الموت","The Bringer of Death","Öldüren","موت دینے والا","मौत देने वाला"],
+["الْحَيُّ","Al-Hayy","الدائم الحياة","The Ever-Living","Diri","ہمیشہ زندہ","हमेशा ज़िंदा"],
+["الْقَيُّومُ","Al-Qayyūm","القائم بنفسه، المقيم لغيره","The Sustainer of All","Her şeyi ayakta tutan","سب کو تھامنے والا","सबको थामने वाला"],
+["الْوَاجِدُ","Al-Wājid","الغني الذي لا يعوزه شيء","The Finder","Hiçbir şeye muhtaç olmayan","پانے والا، بے نیاز","पाने वाला, बेनियाज़"],
+["الْمَاجِدُ","Al-Mājid","الكامل في المجد","The Noble","Şanı yüce","بزرگ","बुज़ुर्ग"],
+["الْوَاحِدُ","Al-Wāhid","المتفرّد بذاته وصفاته","The One","Bir","ایک","एक"],
+["الْأَحَدُ","Al-Ahad","المنفرد الذي لا نظير له","The Unique","Tek, eşi benzeri olmayan","یکتا","यकता"],
+["الصَّمَدُ","As-Samad","الذي تقصده الخلائق في حوائجها","The Eternal Refuge","Herkesin muhtaç olduğu","بے نیاز، سب کا سہارا","बेनियाज़, सबका सहारा"],
+["الْقَادِرُ","Al-Qādir","القادر على كل شيء","The Able","Gücü yeten","قدرت والا","क़ुदरत वाला"],
+["الْمُقْتَدِرُ","Al-Muqtadir","التامّ القدرة","The All-Powerful","Kudreti tam","پوری قدرت والا","पूरी क़ुदरत वाला"],
+["الْمُقَدِّمُ","Al-Muqaddim","الذي يقدّم ما يشاء","The Expediter","Öne alan","آگے کرنے والا","आगे करने वाला"],
+["الْمُؤَخِّرُ","Al-Mu'akhkhir","الذي يؤخّر ما يشاء","The Delayer","Geriye bırakan","پیچھے کرنے والا","पीछे करने वाला"],
+["الْأَوَّلُ","Al-Awwal","الذي ليس قبله شيء","The First","Öncesi olmayan","سب سے پہلا","सबसे पहला"],
+["الْآخِرُ","Al-Ākhir","الذي ليس بعده شيء","The Last","Sonrası olmayan","سب سے آخر","सबसे आख़िर"],
+["الظَّاهِرُ","Az-Zāhir","الذي ليس فوقه شيء","The Manifest","Üstünde hiçbir şey olmayan","ظاہر","ज़ाहिर"],
+["الْبَاطِنُ","Al-Bātin","الذي ليس دونه شيء","The Hidden","Gizli, her şeye yakın","باطن","बातिन"],
+["الْوَالِي","Al-Wālī","المتولّي لأمور خلقه","The Governor","Her şeyi yöneten","حاکم، کارساز","हाकिम, कारसाज़"],
+["الْمُتَعَالِي","Al-Muta'ālī","المتنزّه عن صفات الخلق","The Most Exalted","Pek yüce","بلند و برتر","बुलंद व बरतर"],
+["الْبَرُّ","Al-Barr","المحسن إلى عباده","The Source of Goodness","İyiliği bol","احسان کرنے والا","एहसान करने वाला"],
+["التَّوَّابُ","At-Tawwāb","الذي يقبل التوبة","The Accepter of Repentance","Tövbeleri kabul eden","توبہ قبول کرنے والا","तौबा क़बूल करने वाला"],
+["الْمُنْتَقِمُ","Al-Muntaqim","الذي يعاقب المجرمين","The Avenger","Suçluları cezalandıran","بدلہ لینے والا","बदला लेने वाला"],
+["الْعَفُوُّ","Al-'Afuww","الذي يمحو الذنوب","The Pardoner","Affeden","معاف کرنے والا","माफ़ करने वाला"],
+["الرَّءُوفُ","Ar-Ra'ūf","شديد الرأفة","The Most Kind","Çok şefkatli","نہایت شفیق","बहुत शफ़ीक़"],
+["مَالِكُ الْمُلْكِ","Mālik al-Mulk","المالك لكل مُلك","Owner of All Sovereignty","Mülkün sahibi","بادشاہی کا مالک","बादशाही का मालिक"],
+["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dhu l-Jalāli wa l-Ikrām","صاحب العظمة والكرم","Lord of Majesty and Generosity","Celal ve ikram sahibi","جلال و اکرام والا","जलाल और इकराम वाला"],
+["الْمُقْسِطُ","Al-Muqsit","العادل في حكمه","The Equitable","Adaletle hükmeden","انصاف کرنے والا","इंसाफ़ करने वाला"],
+["الْجَامِعُ","Al-Jāmi'","الذي يجمع الخلائق ليوم الحساب","The Gatherer","Toplayan","جمع کرنے والا","जमा करने वाला"],
+["الْغَنِيُّ","Al-Ghaniyy","المستغني عن كل شيء","The Self-Sufficient","Hiçbir şeye muhtaç olmayan","بے نیاز","बेनियाज़"],
+["الْمُغْنِي","Al-Mughnī","الذي يُغني من يشاء","The Enricher","Zengin kılan","غنی کرنے والا","मालदार करने वाला"],
+["الْمَانِعُ","Al-Māni'","الذي يمنع ما يشاء بحكمته","The Preventer","Dilediğine engel olan","روکنے والا","रोकने वाला"],
+["الضَّارُّ","Ad-Dārr","الذي يقدّر الضر بحكمته","The Distresser","Zararı takdir eden","نقصان کو مقدر کرنے والا","नुक़सान को मुक़द्दर करने वाला"],
+["النَّافِعُ","An-Nāfi'","الذي ينفع من يشاء","The Benefactor","Fayda veren","نفع دینے والا","फ़ायदा देने वाला"],
+["النُّورُ","An-Nūr","منوّر السماوات والأرض","The Light","Nur veren","نور","नूर"],
+["الْهَادِي","Al-Hādī","الذي يهدي من يشاء","The Guide","Doğru yola ileten","ہدایت دینے والا","हिदायत देने वाला"],
+["الْبَدِيعُ","Al-Badī'","المبدع للخلق على غير مثال","The Incomparable Originator","Eşsiz yaratan","بے مثال پیدا کرنے والا","बेमिसाल पैदा करने वाला"],
+["الْبَاقِي","Al-Bāqī","الدائم الذي لا يفنى","The Everlasting","Sonsuz","ہمیشہ باقی رہنے والا","हमेशा बाक़ी रहने वाला"],
+["الْوَارِثُ","Al-Wārith","الباقي بعد فناء الخلق","The Inheritor","Her şeyin varisi","سب کا وارث","सबका वारिस"],
+["الرَّشِيدُ","Ar-Rashīd","الذي يرشد الخلق إلى مصالحهم","The Guide to the Right Path","Doğruya yönelten","رہنمائی کرنے والا","रहनुमाई करने वाला"],
+["الصَّبُورُ","As-Sabūr","الذي لا يعجل بالعقوبة","The Patient","Çok sabırlı","بڑا صبر والا","बड़ा सब्र वाला"]
+];
+
+/* ============ نصوص الميزات الجديدة ============ */
+const NX={
+ ar:{shareWird:"مشاركة الورد كصورة",memo:"وضع الحفظ",memoMore:"أخفِ كلمات أكثر",memoAll:"أظهر الكل",memoExit:"خروج من الحفظ",memoHint:"اضغط على الكلمة المخفية لتظهرها.",
+  hide:"إخفاء",shareOcc:"مشاركة",
+  asmaToday:"اسم اليوم",asmaHadith:"إنّ لله تسعةً وتسعين اسمًا، مئةً إلا واحدًا، من أحصاها دخل الجنة. (البخاري ومسلم)",asmaNote:"سرد الأسماء على رواية الترمذي، وأكثر العلماء على أن تعيينها في الحديث مُدرَج من بعض الرواة.",asmaAll:"الأسماء التسعة والتسعون",
+  duasIntro:"ما من مسلم يدعو بدعوة ليس فيها إثم ولا قطيعة رحم إلا أعطاه الله بها إحدى ثلاث: إما أن تُعجَّل له دعوته، وإما أن يدّخرها له في الآخرة، وإما أن يصرف عنه من السوء مثلها. (أحمد)",
+  duasPh:"اكتب دعاءك…",duasAdd:"أضف",duasPending:"أدعو بها",duasAnswered:"استُجيبت",duasMark:"استُجيبت ✓",duasDel:"حذف",duasConfirm:"اضغط مرة ثانية",duasAdded:"أُضيفت",duasOn:"استُجيبت في",duasEmpty:"لم تكتب أي دعاء بعد.",duasStat:(a,t)=>`${a} استُجيبت من ${t}`,
+  othName:"اكتب الاسم",othMale:"ذكر",othFemale:"أنثى",othMake:"اصنع البطاقة",othNeed:"اكتب الاسم أولًا."},
+ en:{shareWird:"Share the whole wird",memo:"Memorize",memoMore:"Hide more words",memoAll:"Show all",memoExit:"Exit",memoHint:"Tap a hidden word to reveal it.",
+  hide:"Hide",shareOcc:"Share",
+  asmaToday:"Today's name",asmaHadith:"Allah has ninety-nine names, one hundred less one; whoever enumerates them will enter Paradise. (al-Bukhari & Muslim)",asmaNote:"The list follows the narration of at-Tirmidhi; most scholars hold that the listing itself was added by a narrator.",asmaAll:"The ninety-nine names",
+  duasIntro:"No Muslim makes a supplication free of sin and of cutting family ties, except that Allah gives him one of three: He hastens its answer, or stores it for him in the Hereafter, or turns away from him an equal evil. (Ahmad)",
+  duasPh:"Write your dua…",duasAdd:"Add",duasPending:"Still praying for",duasAnswered:"Answered",duasMark:"Answered ✓",duasDel:"Delete",duasConfirm:"Tap again",duasAdded:"Added",duasOn:"Answered on",duasEmpty:"You haven't written any duas yet.",duasStat:(a,t)=>`${a} of ${t} answered`,
+  othName:"Write the name",othMale:"Male",othFemale:"Female",othMake:"Create card",othNeed:"Write the name first."},
+ tr:{shareWird:"Virdin tamamını paylaş",memo:"Ezberle",memoMore:"Daha fazla gizle",memoAll:"Hepsini göster",memoExit:"Çık",memoHint:"Gizli kelimeye dokunarak göster.",
+  hide:"Gizle",shareOcc:"Paylaş",
+  asmaToday:"Günün ismi",asmaHadith:"Allah'ın doksan dokuz, yüzden bir eksik ismi vardır; onları sayan cennete girer. (Buhârî ve Müslim)",asmaNote:"Liste Tirmizî rivayetine göredir; âlimlerin çoğu sıralamanın bir ravi tarafından eklendiği görüşündedir.",asmaAll:"Doksan dokuz isim",
+  duasIntro:"Günah ve akrabalık bağını koparma içermeyen bir duayla dua eden her Müslümana Allah üç şeyden birini verir: Ya duasını hemen kabul eder, ya onu ahirette onun için saklar, ya da ondan o kadar bir kötülüğü uzaklaştırır. (Ahmed)",
+  duasPh:"Duanı yaz…",duasAdd:"Ekle",duasPending:"Dua etmeye devam",duasAnswered:"Kabul oldu",duasMark:"Kabul oldu ✓",duasDel:"Sil",duasConfirm:"Tekrar dokun",duasAdded:"Eklendi",duasOn:"Kabul tarihi",duasEmpty:"Henüz dua yazmadın.",duasStat:(a,t)=>`${t} duadan ${a} kabul oldu`,
+  othName:"İsmi yaz",othMale:"Erkek",othFemale:"Kadın",othMake:"Kartı oluştur",othNeed:"Önce ismi yaz."},
+ ur:{shareWird:"پورا ورد شیئر کریں",memo:"یاد کریں",memoMore:"مزید الفاظ چھپائیں",memoAll:"سب دکھائیں",memoExit:"ختم کریں",memoHint:"چھپا لفظ دیکھنے کے لیے اس پر ٹیپ کریں۔",
+  hide:"چھپائیں",shareOcc:"شیئر کریں",
+  asmaToday:"آج کا نام",asmaHadith:"اللہ کے ننانوے نام ہیں، ایک کم سو، جو انہیں شمار کرے (یاد کرے) وہ جنت میں داخل ہوگا۔ (بخاری و مسلم)",asmaNote:"یہ فہرست ترمذی کی روایت کے مطابق ہے، اکثر علماء کے نزدیک ناموں کی یہ تعیین کسی راوی کا اضافہ ہے۔",asmaAll:"ننانوے نام",
+  duasIntro:"جو مسلمان ایسی دعا کرے جس میں گناہ یا قطع رحمی نہ ہو، اللہ اسے تین میں سے ایک چیز ضرور دیتا ہے: یا اس کی دعا جلد قبول فرما لیتا ہے، یا اسے آخرت کے لیے ذخیرہ کر دیتا ہے، یا اس کے برابر کوئی برائی اس سے دور کر دیتا ہے۔ (احمد)",
+  duasPh:"اپنی دعا لکھیں…",duasAdd:"شامل کریں",duasPending:"ابھی مانگ رہا ہوں",duasAnswered:"قبول ہو گئیں",duasMark:"قبول ہو گئی ✓",duasDel:"حذف کریں",duasConfirm:"دوبارہ دبائیں",duasAdded:"شامل کی گئی",duasOn:"قبول ہوئی",duasEmpty:"آپ نے ابھی کوئی دعا نہیں لکھی۔",duasStat:(a,t)=>`${t} میں سے ${a} قبول`,
+  othName:"نام لکھیں",othMale:"مرد",othFemale:"خاتون",othMake:"کارڈ بنائیں",othNeed:"پہلے نام لکھیں۔"},
+ hi:{shareWird:"पूरा विर्द शेयर करें",memo:"याद करें",memoMore:"और शब्द छुपाएं",memoAll:"सब दिखाएं",memoExit:"बंद करें",memoHint:"छुपा शब्द देखने के लिए उस पर टैप करें।",
+  hide:"छुपाएं",shareOcc:"शेयर करें",
+  asmaToday:"आज का नाम",asmaHadith:"अल्लाह के निन्यानवे नाम हैं, सौ में एक कम, जो उन्हें गिने (याद करे) वह जन्नत में दाख़िल होगा। (बुख़ारी व मुस्लिम)",asmaNote:"यह फ़ेहरिस्त तिर्मिज़ी की रिवायत के मुताबिक़ है, ज़्यादातर उलमा के नज़दीक नामों की यह तफ़सील किसी रावी का इज़ाफ़ा है।",asmaAll:"निन्यानवे नाम",
+  duasIntro:"जो मुसलमान ऐसी दुआ करे जिसमें गुनाह या रिश्ता तोड़ना न हो, अल्लाह उसे तीन में से एक चीज़ ज़रूर देता है: या उसकी दुआ जल्दी क़बूल कर लेता है, या उसे आख़िरत के लिए जमा कर देता है, या उसके बराबर कोई बुराई उससे दूर कर देता है। (अहमद)",
+  duasPh:"अपनी दुआ लिखें…",duasAdd:"जोड़ें",duasPending:"अभी मांग रहा हूँ",duasAnswered:"क़बूल हो गईं",duasMark:"क़बूल हो गई ✓",duasDel:"हटाएं",duasConfirm:"दोबारा दबाएं",duasAdded:"जोड़ी गई",duasOn:"क़बूल हुई",duasEmpty:"आपने अभी कोई दुआ नहीं लिखी।",duasStat:(a,t)=>`${t} में से ${a} क़बूल`,
+  othName:"नाम लिखें",othMale:"पुरुष",othFemale:"महिला",othMake:"कार्ड बनाएं",othNeed:"पहले नाम लिखें।"}
+};
+const fmtDate=ts=>{try{return new Date(ts).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}};
+const dirOf=l=>(l==="ar"||l==="ur")?"rtl":"ltr";
+
+/* ============ التاريخ الهجري والمناسبات ============ */
+const TAKBIR="اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ";
+const TAKBIR_T={en:"Allah is the Greatest, Allah is the Greatest, there is no god but Allah, and Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.",tr:"Allah en büyüktür, Allah en büyüktür; Allah'tan başka ilah yoktur. Allah en büyüktür, Allah en büyüktür; hamd Allah'adır.",ur:"اللہ سب سے بڑا ہے، اللہ سب سے بڑا ہے، اللہ کے سوا کوئی معبود نہیں، اور اللہ سب سے بڑا ہے، اللہ سب سے بڑا ہے، اور سب تعریف اللہ کے لیے ہے۔",hi:"अल्लाह सबसे बड़ा है, अल्लाह सबसे बड़ा है, अल्लाह के सिवा कोई माबूद नहीं, और अल्लाह सबसे बड़ा है, अल्लाह सबसे बड़ा है, और सब तारीफ़ अल्लाह के लिए है।"};
+const OCCASIONS=[
+ {id:"ramadan",when:(m,d)=>m===9&&d<=20,
+  label:{ar:"رمضان مبارك · دعاء عند الفطر",en:"Ramadan Mubarak · Dua at iftar",tr:"Hayırlı Ramazanlar · İftar duası",ur:"رمضان مبارک · افطار کی دعا",hi:"रमज़ान मुबारक · इफ़्तार की दुआ"},
+  x:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",r:["abudawud"],
+  t:{en:"The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.",tr:"Susuzluk gitti, damarlar ıslandı ve inşallah sevap sabit oldu.",ur:"پیاس بجھ گئی، رگیں تر ہو گئیں، اور ان شاء اللہ اجر ثابت ہو گیا۔",hi:"प्यास बुझ गई, रगें तर हो गईं, और इंशा अल्लाह अज्र पक्का हो गया।"}},
+ {id:"qadr",when:(m,d)=>m===9&&d>=21,
+  label:{ar:"العشر الأواخر · التمسوا ليلة القدر",en:"The last ten nights · Seek Laylat al-Qadr",tr:"Son on gece · Kadir Gecesi'ni arayın",ur:"آخری عشرہ · لیلۃ القدر تلاش کریں",hi:"आख़िरी दस रातें · शबे क़द्र तलाश करें"},
+  x:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",r:["tirmidhi"],
+  t:{en:"O Allah, You are Pardoning and love to pardon, so pardon me.",tr:"Allah'ım! Sen affedicisin, affetmeyi seversin; beni affet.",ur:"اے اللہ! تو بہت معاف کرنے والا ہے، معاف کرنا پسند کرتا ہے، پس مجھے معاف فرما دے۔",hi:"ऐ अल्लाह! तू बहुत माफ़ करने वाला है, माफ़ करना पसंद करता है, तो मुझे माफ़ कर दे।"}},
+ {id:"fitr",when:(m,d)=>m===10&&d===1,
+  label:{ar:"عيد الفطر مبارك",en:"Eid al-Fitr Mubarak",tr:"Ramazan Bayramınız mübarek olsun",ur:"عید الفطر مبارک",hi:"ईदुल फ़ित्र मुबारक"},
+  x:"تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ",
+  t:{en:"May Allah accept from us and from you.",tr:"Allah bizden ve sizden kabul etsin.",ur:"اللہ ہم سے اور آپ سے قبول فرمائے۔",hi:"अल्लाह हमसे और आपसे क़बूल फ़रमाए।"},
+  note:{ar:"كان الصحابة رضي الله عنهم يقولونها يوم العيد.",en:"The Companions used to say it on Eid.",tr:"Sahabe bayram günü bunu söylerdi.",ur:"صحابہ عید کے دن یہ کہا کرتے تھے۔",hi:"सहाबा ईद के दिन यह कहा करते थे।"}},
+ {id:"shawwal",when:(m,d)=>m===10&&d>=2,
+  label:{ar:"صيام ستة أيام من شوال",en:"Fasting six days of Shawwal",tr:"Şevval'den altı gün oruç",ur:"شوال کے چھ روزے",hi:"शव्वाल के छह रोज़े"},
+  note:{ar:"من صام رمضان ثم أتبعه ستًّا من شوال كان كصيام الدهر. (مسلم)",en:"Whoever fasts Ramadan then follows it with six days of Shawwal, it is as if he fasted the whole year. (Muslim)",tr:"Ramazan'ı tutup ardından Şevval'den altı gün oruç tutan, bütün yılı oruçla geçirmiş gibidir. (Müslim)",ur:"جس نے رمضان کے روزے رکھے پھر شوال کے چھ روزے رکھے، گویا اس نے پورے سال کے روزے رکھے۔ (مسلم)",hi:"जिसने रमज़ान के रोज़े रखे फिर शव्वाल के छह रोज़े रखे, गोया उसने पूरे साल के रोज़े रखे। (मुस्लिम)"}},
+ {id:"dhulhijjah",when:(m,d)=>m===12&&d<=8,
+  label:{ar:"عشر ذي الحجة · أكثروا من التكبير",en:"The first ten days of Dhul-Hijjah · Say takbir often",tr:"Zilhicce'nin ilk on günü · Çokça tekbir getirin",ur:"ذی الحجہ کا پہلا عشرہ · کثرت سے تکبیر کہیں",hi:"ज़िलहिज्जा के पहले दस दिन · कसरत से तकबीर कहें"},
+  x:TAKBIR,t:TAKBIR_T,
+  note:{ar:"صيغة مأثورة عن ابن مسعود رضي الله عنه.",en:"A wording reported from Ibn Mas'ud.",tr:"İbn Mes'ûd'dan nakledilen lafız.",ur:"ابن مسعود رضی اللہ عنہ سے منقول الفاظ۔",hi:"इब्ने मसऊद रज़ियल्लाहु अन्हु से मनक़ूल अलफ़ाज़।"}},
+ {id:"arafah",when:(m,d)=>m===12&&d===9,
+  label:{ar:"يوم عرفة · خير الدعاء دعاء يوم عرفة",en:"The Day of Arafah · The best supplication",tr:"Arefe günü · En hayırlı dua",ur:"یومِ عرفہ · بہترین دعا",hi:"यौमे अरफ़ा · सबसे बेहतरीन दुआ"},
+  x:TAHLIL,t:t_TAHLIL,
+  note:{ar:"خير ما قلتُ أنا والنبيون من قبلي (الترمذي). وصيامه لغير الحاج يكفّر السنة الماضية والباقية (مسلم).",en:"The best thing that I and the prophets before me have said (at-Tirmidhi). Fasting it, for those not on Hajj, expiates the past and coming year (Muslim).",tr:"Benim ve benden önceki peygamberlerin söylediği en hayırlı söz (Tirmizî). Hacı olmayanın bu günü oruç tutması geçmiş ve gelecek yılın günahlarına kefarettir (Müslim).",ur:"یہ سب سے بہتر بات ہے جو میں نے اور مجھ سے پہلے نبیوں نے کہی (ترمذی)۔ غیر حاجی کے لیے اس دن کا روزہ پچھلے اور اگلے سال کے گناہوں کا کفارہ ہے (مسلم)۔",hi:"यह सबसे बेहतर बात है जो मैंने और मुझसे पहले नबियों ने कही (तिर्मिज़ी)। ग़ैर हाजी के लिए इस दिन का रोज़ा पिछले और अगले साल के गुनाहों का कफ़्फ़ारा है (मुस्लिम)।"}},
+ {id:"adha",when:(m,d)=>m===12&&d>=10&&d<=13,
+  label:{ar:"عيد الأضحى مبارك · أيام ذكر",en:"Eid al-Adha Mubarak · Days of remembrance",tr:"Kurban Bayramınız mübarek olsun · Zikir günleri",ur:"عید الاضحیٰ مبارک · ذکر کے دن",hi:"ईदुल अज़हा मुबारक · ज़िक्र के दिन"},
+  x:TAKBIR,t:TAKBIR_T,
+  note:{ar:"أيام التشريق أيام أكل وشرب وذكر لله. (مسلم)",en:"The days of Tashriq are days of eating, drinking and remembering Allah. (Muslim)",tr:"Teşrik günleri yeme, içme ve Allah'ı anma günleridir. (Müslim)",ur:"ایامِ تشریق کھانے، پینے اور اللہ کے ذکر کے دن ہیں۔ (مسلم)",hi:"अय्यामे तशरीक़ खाने, पीने और अल्लाह के ज़िक्र के दिन हैं। (मुस्लिम)"}},
+ {id:"ashura",when:(m,d)=>m===1&&(d===9||d===10),
+  label:{ar:"صيام عاشوراء",en:"Fasting Ashura",tr:"Âşûrâ orucu",ur:"عاشوراء کا روزہ",hi:"आशूरा का रोज़ा"},
+  note:{ar:"صيام يوم عاشوراء يكفّر السنة التي قبله (مسلم)، ويُستحب صيام التاسع معه.",en:"Fasting the day of Ashura expiates the previous year (Muslim); it is recommended to fast the 9th with it.",tr:"Âşûrâ orucu geçmiş yılın günahlarına kefarettir (Müslim); dokuzuncu günü de tutmak müstehaptır.",ur:"عاشوراء کا روزہ پچھلے سال کے گناہوں کا کفارہ ہے (مسلم)، اور اس کے ساتھ نویں کا روزہ رکھنا مستحب ہے۔",hi:"आशूरा का रोज़ा पिछले साल के गुनाहों का कफ़्फ़ारा है (मुस्लिम), और इसके साथ नौवीं का रोज़ा रखना मुस्तहब है।"}},
+ {id:"white",when:(m,d)=>m!==9&&m!==12&&d>=12&&d<=15,
+  label:{ar:"الأيام البيض (١٣ و١٤ و١٥)",en:"The White Days (13th, 14th, 15th)",tr:"Eyyâm-ı bîz (13, 14, 15)",ur:"ایامِ بیض (۱۳، ۱۴، ۱۵)",hi:"अय्यामे बीज़ (13, 14, 15)"},
+  note:{ar:"صيام ثلاثة أيام من كل شهر صيام الدهر كله. (البخاري ومسلم)",en:"Fasting three days of every month is like fasting the whole year. (al-Bukhari & Muslim)",tr:"Her aydan üç gün oruç tutmak bütün yılı oruçla geçirmek gibidir. (Buhârî ve Müslim)",ur:"ہر مہینے تین روزے رکھنا پورے سال کے روزوں کی طرح ہے۔ (بخاری و مسلم)",hi:"हर महीने तीन रोज़े रखना पूरे साल के रोज़ों की तरह है। (बुख़ारी व मुस्लिम)"}}
+];
+function hijriToday(){
+  try{
+    const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());
+    const g=t=>parseInt((p.find(x=>x.type===t)||{}).value,10);
+    const m=g("month"),d=g("day");if(!m||!d)return null;
+    let text="";try{text=new Intl.DateTimeFormat({ar:"ar-SA",en:"en-US",tr:"tr-TR",ur:"ur-PK",hi:"hi-IN"}[lang]+"-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
+    return {m,d,text};
+  }catch(e){return null}
+}
+function renderHijri(){
+  const box=document.getElementById("hijri");if(!box)return;
+  const h=hijriToday();if(!h){box.hidden=true;return}
+  box.hidden=false;
+  const occ=OCCASIONS.find(o=>o.when(h.m,h.d));
+  const hiddenKey="adhkar.occHidden";
+  const dismissed=occ&&store.get(hiddenKey,"")===todayKey()+":"+occ.id;
+  let html=`<span class="hj-date">${esc(h.text)}</span>`;
+  if(occ&&!dismissed){
+    const mean=occ.x&&lang!=="ar"?(occ.t&&occ.t[lang])||"":"";
+    const note=occ.note?occ.note[lang]:"";
+    html+=`<div class="occ"><div class="occ-top"><b>${esc(occ.label[lang])}</b><button type="button" class="occ-x" id="occ-x" aria-label="${esc(NX[lang].hide)}">×</button></div>
+      ${occ.x?`<p class="occ-ar" lang="ar" dir="rtl">${esc(occ.x)}</p>`:""}
+      ${mean?`<p class="occ-mean" lang="${lang}" dir="${dirOf(lang)}">${esc(mean)}</p>`:""}
+      ${note?`<p class="occ-note">${esc(note)}</p>`:""}
+      ${occ.x?`<button type="button" class="share" id="occ-share">${esc(SHARE_UI[lang].btn)}</button>`:""}</div>`;
+  }
+  box.innerHTML=html;
+  const x=document.getElementById("occ-x");if(x)x.onclick=()=>{store.set(hiddenKey,todayKey()+":"+occ.id);renderHijri()};
+  const s=document.getElementById("occ-share");
+  if(s)s.onclick=()=>{const tt={};for(const k of ["en","tr","ur","hi"])tt[k]=occ.t&&occ.t[k];openShare({x:occ.x,n:1,r:occ.r,t:tt},occ.label[lang])};
+}
+
+/* ============ مشاركة الورد كاملًا ============ */
+async function makeWirdImage(sec,label){
+  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  try{await Promise.all([document.fonts.load('40px "Amiri"',sec.items.map(i=>i.x.slice(0,40)).join(" ")),document.fonts.load('700 56px "Reem Kufi"',"ورد الأذكار"),document.fonts.load('600 44px '+CV_UI[lang],label)])}catch(e){}
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#0D2924");bg.addColorStop(1,"#1A5246");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(214,170,92,0.07)";for(let row=0,y=-40;y<H+80;row++,y+=150)for(let x=(row%2?75:0)-40;x<W+80;x+=150)cvStar(g,x,y,34);
+  cvRound(g,60,110,W-120,H-340,40);g.fillStyle="rgba(8,26,23,0.62)";g.fill();g.strokeStyle="rgba(214,170,92,0.6)";g.lineWidth=3;g.stroke();
+  g.textAlign="center";g.direction=dirOf(lang);g.font='600 46px '+CV_UI[lang];g.fillStyle="#D6AA5C";g.fillText(label,W/2,210);
+  g.fillStyle="#D6AA5C";cvStar(g,W/2,258,12);
+  const items=sec.items,top=300,bottom=H-280,lh=Math.min(64,Math.floor((bottom-top)/items.length)),fs=Math.max(22,Math.min(38,Math.floor(lh*0.62)));
+  const right=W-110,left=110,cntW=fs*3.2;
+  items.forEach((it,i)=>{
+    const y=top+i*lh+lh*0.7;
+    g.direction="rtl";g.textAlign="right";g.font=fs+'px "Amiri", "Noto Naskh Arabic", serif';g.fillStyle="#F4EFE3";
+    const first=it.h||it.x.replace(/\n+/g," ");const prefix=num(i+1)+". ";const maxW=right-left-cntW;
+    let words=first.split(/\s+/),txt=prefix+first;
+    if(g.measureText(txt).width>maxW){let k=words.length;while(k>1&&g.measureText(prefix+words.slice(0,k).join(" ")+" …").width>maxW)k--;txt=prefix+words.slice(0,k).join(" ")+" …"}
+    g.fillText(txt,right,y);
+    if(it.n>1){g.textAlign="left";g.direction="ltr";g.font='600 '+Math.round(fs*0.8)+'px '+CV_UI.en;g.fillStyle="#D6AA5C";g.fillText("×"+num(it.n),left,y)}
+  });
+  g.textAlign="center";g.direction="rtl";g.font='700 58px "Reem Kufi", "Amiri", serif';g.fillStyle="#F4EFE3";g.fillText("ورد الأذكار",W/2,H-140);
+  g.direction="ltr";g.font='30px "IBM Plex Sans", sans-serif';g.fillStyle="rgba(244,239,227,0.65)";g.fillText(SHARE_URL,W/2,H-88);
+  return await new Promise(r=>cv.toBlob(r,"image/png"));
+}
+
+/* ============ وضع الحفظ ============ */
+const memoLevel={};
+const isMark=w=>/^[ۖ-ۭ۝٠-٩\d\(\)\.\:،؛]+$/.test(w);
+function memoRender(card,it,key){
+  const lv=memoLevel[key]||1,X=NX[lang];
+  const parts=it.x.split(/(\s+)/);let wi=0;
+  const html=parts.map(p=>{if(/^\s+$/.test(p)||!p)return esc(p);const i=wi++;
+    const hid=!isMark(p)&&(((i+1)*2654435761>>>0)%5)<lv;return hid?`<span class="mw h">${esc(p)}</span>`:esc(p)}).join("");
+  const txt=card.querySelector(".txt");txt.innerHTML=html;
+  txt.querySelectorAll(".mw.h").forEach(s=>s.onclick=e=>{e.stopPropagation();s.classList.remove("h")});
+  let bar=card.querySelector(".memo-bar");
+  if(!bar){bar=document.createElement("div");bar.className="memo-bar";txt.after(bar)}
+  bar.innerHTML=`<span class="memo-hint">${esc(X.memoHint)}</span><button type="button" data-a="more" ${lv>=5?"disabled":""}>${esc(X.memoMore)}</button><button type="button" data-a="all">${esc(X.memoAll)}</button><button type="button" data-a="exit">${esc(X.memoExit)}</button>`;
+  bar.querySelector('[data-a="more"]').onclick=()=>{memoLevel[key]=Math.min(5,lv+1);memoRender(card,it,key)};
+  bar.querySelector('[data-a="all"]').onclick=()=>txt.querySelectorAll(".mw.h").forEach(s=>s.classList.remove("h"));
+  bar.querySelector('[data-a="exit"]').onclick=()=>{card.classList.remove("memo");delete memoLevel[key];bar.remove();txt.textContent=it.x};
+}
+
+/* ============ الأسماء الحسنى ============ */
+function renderAsma(list){
+  releaseWake();const X=NX[lang];
+  document.getElementById("reset").hidden=true;
+  document.getElementById("stat").textContent="";document.getElementById("bar").style.width="0";document.getElementById("finish").hidden=true;
+  const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+  const idx=((day%99)+99)%99,A=ASMA[idx];
+  const mi={en:3,tr:4,ur:5,hi:6};
+  const mean=r=>lang==="ar"?r[2]:r[mi[lang]];
+  const tl=r=>lang==="en"||lang==="hi"?r[1]:(lang==="tr"?toTurkish(r[1]):"");
+  const today=document.createElement("article");today.className="card asma-today";
+  today.innerHTML=`<h3>${esc(X.asmaToday)} · ${num(idx+1)}/${num(99)}</h3><p class="asma-name" lang="ar" dir="rtl">${esc(A[0])}</p>${tl(A)?`<p class="tl" dir="ltr">${esc(tl(A))}</p>`:""}<p class="asma-mean" lang="${lang}" dir="${dirOf(lang)}">${esc(mean(A))}</p>${lang!=="ar"?`<p class="asma-mean-ar" lang="ar" dir="rtl">${esc(A[2])}</p>`:""}<button type="button" class="share">${esc(SHARE_UI[lang].btn)}</button>`;
+  today.querySelector(".share").onclick=()=>{const t={};for(const k of ["en","tr","ur","hi"])t[k]=A[mi[k]]+" — "+A[1];openShare({x:A[0]+"\n"+A[2],n:1,t},X.asmaToday)};
+  list.appendChild(today);
+  const h=document.createElement("p");h.className="asma-hadith";h.textContent=X.asmaHadith;list.appendChild(h);
+  const head=document.createElement("h3");head.className="asma-head";head.textContent=X.asmaAll;list.appendChild(head);
+  const grid=document.createElement("div");grid.className="asma-grid";
+  ASMA.forEach((r,i)=>{const d=document.createElement("details");d.className="asma-item"+(i===idx?" is-today":"");
+    d.innerHTML=`<summary><span class="asma-n">${num(i+1)}</span><span lang="ar" dir="rtl">${esc(r[0])}</span></summary>${tl(r)?`<p class="tl" dir="ltr">${esc(tl(r))}</p>`:""}<p>${esc(mean(r))}</p>`;
+    grid.appendChild(d)});
+  list.appendChild(grid);
+  const n=document.createElement("p");n.className="asma-note";n.textContent=X.asmaNote;list.appendChild(n);
+}
+
+/* ============ دعواتي ============ */
+const DUAS_KEY="adhkar.duas.v1";
+let myDuas=store.get(DUAS_KEY,[]);if(!Array.isArray(myDuas))myDuas=[];
+function duasSave(){store.set(DUAS_KEY,myDuas)}
+function renderDuas(list){
+  releaseWake();const X=NX[lang];
+  document.getElementById("reset").hidden=true;document.getElementById("finish").hidden=true;
+  const ans=myDuas.filter(d=>d.answered),pend=myDuas.filter(d=>!d.answered);
+  document.getElementById("stat").textContent=myDuas.length?X.duasStat(num(ans.length),num(myDuas.length)):"";
+  document.getElementById("bar").style.width=myDuas.length?(ans.length/myDuas.length*100)+"%":"0";
+  const intro=document.createElement("p");intro.className="duas-intro";intro.textContent=X.duasIntro;list.appendChild(intro);
+  const form=document.createElement("form");form.className="duas-form";
+  form.innerHTML=`<textarea id="dua-input" rows="2" maxlength="400" placeholder="${esc(X.duasPh)}"></textarea><button type="submit" class="sh-primary">${esc(X.duasAdd)}</button>`;
+  form.onsubmit=e=>{e.preventDefault();const v=form.querySelector("textarea").value.trim();if(!v)return;myDuas.unshift({id:Date.now(),text:v,created:Date.now(),answered:null});duasSave();render()};
+  list.appendChild(form);
+  if(!myDuas.length){const p=document.createElement("p");p.className="feel-prompt";p.textContent=X.duasEmpty;list.appendChild(p);return}
+  const group=(title,arr,isAns)=>{if(!arr.length)return;
+    const h=document.createElement("h3");h.className="asma-head";h.textContent=`${title} (${num(arr.length)})`;list.appendChild(h);
+    arr.forEach(d=>{const c=document.createElement("article");c.className="card dua-item"+(isAns?" is-ans":"");
+      c.innerHTML=`<p class="dua-text" dir="auto">${esc(d.text)}</p><div class="dua-meta"><span>${esc(isAns?X.duasOn+" "+fmtDate(d.answered):X.duasAdded+" "+fmtDate(d.created))}</span><span class="dua-actions">${isAns?"":`<button type="button" class="sh-primary" data-a="ans">${esc(X.duasMark)}</button>`}<button type="button" class="sh-btn" data-a="del">${esc(X.duasDel)}</button></span></div>`;
+      const a=c.querySelector('[data-a="ans"]');if(a)a.onclick=()=>{d.answered=Date.now();duasSave();render()};
+      const del=c.querySelector('[data-a="del"]');del.onclick=()=>{if(del.dataset.armed){myDuas=myDuas.filter(x=>x.id!==d.id);duasSave();render();return}
+        del.dataset.armed="1";del.textContent=X.duasConfirm;setTimeout(()=>{if(del.isConnected){del.dataset.armed="";del.textContent=X.duasDel}},3000)};
+      list.appendChild(c)})};
+  group(X.duasPending,pend,false);group(X.duasAnswered,ans,true);
+}
+
+/* ============ ادعُ لغيرك ============ */
+const OTHERS=[
+ {id:"sick",gender:false,label:{ar:"للمريض",en:"For the sick",tr:"Hasta için",ur:"مریض کے لیے",hi:"मरीज़ के लिए"},r:["bukhari","muslim"],
+  x:{m:"اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، وَاشْفِ {n}، أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا"},
+  t:{en:{m:"O Allah, Lord of mankind, remove the harm and heal {n}. You are the Healer; there is no healing but Your healing, a healing that leaves no illness behind."},
+     tr:{m:"Allah'ım, ey insanların Rabbi! Sıkıntıyı gider ve {n} kuluna şifa ver. Şifa veren sensin; senin şifandan başka şifa yoktur. Hiçbir hastalık bırakmayan bir şifa ver."},
+     ur:{m:"اے اللہ، لوگوں کے رب! تکلیف دور فرما اور {n} کو شفا دے، تو ہی شفا دینے والا ہے، تیری شفا کے سوا کوئی شفا نہیں، ایسی شفا جو کوئی بیماری نہ چھوڑے۔"},
+     hi:{m:"ऐ अल्लाह, लोगों के रब! तकलीफ़ दूर फ़रमा और {n} को शिफ़ा दे, तू ही शिफ़ा देने वाला है, तेरी शिफ़ा के सिवा कोई शिफ़ा नहीं, ऐसी शिफ़ा जो कोई बीमारी न छोड़े।"}}},
+ {id:"dead",gender:true,label:{ar:"للمتوفى",en:"For the deceased",tr:"Vefat eden için",ur:"مرحوم کے لیے",hi:"मरहूम के लिए"},r:["muslim"],
+  x:{m:"اللَّهُمَّ اغْفِرْ لِـ{n} وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ",
+     f:"اللَّهُمَّ اغْفِرْ لِـ{n} وَارْحَمْهَا، وَعَافِهَا وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا، وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ"},
+  t:{en:{m:"O Allah, forgive {n} and have mercy on him, grant him well-being and pardon him, honour his reception, widen his entry, and wash him with water, snow and hail.",
+         f:"O Allah, forgive {n} and have mercy on her, grant her well-being and pardon her, honour her reception, widen her entry, and wash her with water, snow and hail."},
+     tr:{m:"Allah'ım! {n} kulunu bağışla, ona merhamet et, ona afiyet ver ve onu affet; konağını ikram et, girdiği yeri genişlet, onu su, kar ve dolu ile yıka."},
+     ur:{m:"اے اللہ! {n} کی مغفرت فرما، اس پر رحم فرما، اسے عافیت دے اور اسے معاف فرما، اس کی بہترین مہمانی فرما، اس کی قبر کشادہ فرما، اور اسے پانی، برف اور اولوں سے دھو دے۔"},
+     hi:{m:"ऐ अल्लाह! {n} की मग़फ़िरत फ़रमा, उस पर रहम फ़रमा, उसे आफ़ियत दे और उसे माफ़ फ़रमा, उसकी बेहतरीन मेहमानी फ़रमा, उसकी क़ब्र कुशादा फ़रमा, और उसे पानी, बर्फ़ और ओलों से धो दे।"}}},
+ {id:"travel",gender:true,label:{ar:"للمسافر",en:"For a traveller",tr:"Yolcu için",ur:"مسافر کے لیے",hi:"मुसाफ़िर के लिए"},r:["abudawud","tirmidhi"],
+  x:{m:"يَا {n}، أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",f:"يَا {n}، أَسْتَوْدِعُ اللَّهَ دِينَكِ، وَأَمَانَتَكِ، وَخَوَاتِيمَ عَمَلِكِ"},
+  t:{en:{m:"{n}, I entrust to Allah your religion, your trust, and the final outcomes of your deeds."},
+     tr:{m:"{n}, dinini, emanetini ve amellerinin sonunu Allah'a emanet ediyorum."},
+     ur:{m:"{n}، میں تمہارا دین، تمہاری امانت اور تمہارے آخری اعمال اللہ کے سپرد کرتا ہوں۔"},
+     hi:{m:"{n}, मैं तुम्हारा दीन, तुम्हारी अमानत और तुम्हारे आख़िरी अमल अल्लाह के सुपुर्द करता हूँ।"}}},
+ {id:"wed",gender:true,label:{ar:"للعروسين",en:"For newlyweds",tr:"Yeni evliler için",ur:"نئے شادی شدہ جوڑے کے لیے",hi:"नए शादीशुदा जोड़े के लिए"},r:["abudawud","tirmidhi"],
+  x:{m:"يَا {n}، بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",f:"يَا {n}، بَارَكَ اللَّهُ لَكِ، وَبَارَكَ عَلَيْكِ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ"},
+  t:{en:{m:"{n}, may Allah bless you, shower blessings upon you, and unite you both in goodness."},
+     tr:{m:"{n}, Allah sana mübarek kılsın, üzerine bereket indirsin ve sizi hayırda bir araya getirsin."},
+     ur:{m:"{n}، اللہ تمہیں برکت دے، تم پر برکت نازل فرمائے اور تم دونوں کو خیر پر جمع رکھے۔"},
+     hi:{m:"{n}, अल्लाह तुम्हें बरकत दे, तुम पर बरकत नाज़िल फ़रमाए और तुम दोनों को भलाई पर जमा रखे।"}}}
+];
+let othType="sick",othGender="m",othName="";
+function othItem(){
+  const o=OTHERS.find(x=>x.id===othType),g=o.gender?othGender:"m",n=othName.trim()||"…";
+  const fill=s=>s.replace("{n}",n);
+  const t={};for(const k of ["en","tr","ur","hi"]){const v=o.t[k];t[k]=fill(v[g]||v.m)}
+  return {x:fill(o.x[g]||o.x.m),n:1,r:o.r,t,label:o.label[lang]};
+}
+function renderOthers(list){
+  releaseWake();const X=NX[lang];
+  document.getElementById("reset").hidden=true;document.getElementById("finish").hidden=true;
+  document.getElementById("stat").textContent="";document.getElementById("bar").style.width="0";
+  const box=document.createElement("div");box.className="feel-chips";
+  OTHERS.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o.label[lang];b.setAttribute("aria-pressed",String(o.id===othType));b.onclick=()=>{othType=o.id;render()};box.appendChild(b)});
+  list.appendChild(box);
+  const o=OTHERS.find(x=>x.id===othType);
+  const form=document.createElement("div");form.className="oth-form";
+  form.innerHTML=`<input id="oth-name" type="text" maxlength="40" autocomplete="off" placeholder="${esc(X.othName)}" value="${esc(othName)}">`+
+    (o.gender?`<div class="seg oth-g"><button type="button" data-g="m" aria-selected="${othGender==="m"}">${esc(X.othMale)}</button><button type="button" data-g="f" aria-selected="${othGender==="f"}">${esc(X.othFemale)}</button></div>`:"");
+  list.appendChild(form);
+  const prev=document.createElement("article");prev.className="card oth-prev";list.appendChild(prev);
+  const paintPrev=()=>{const it=othItem();const mean=lang!=="ar"?it.t[lang]:"";
+    prev.innerHTML=`<h3>${esc(it.label)}</h3><p class="txt" lang="ar" dir="rtl">${esc(it.x)}</p>${mean?`<p class="mean" lang="${lang}" dir="${dirOf(lang)}">${esc(mean)}</p>`:""}<div class="foot"><div class="meta">${esc(srcText(it))}</div></div>`};
+  paintPrev();
+  const inp=form.querySelector("#oth-name");inp.oninput=()=>{othName=inp.value;paintPrev()};
+  form.querySelectorAll(".oth-g button").forEach(b=>b.onclick=()=>{othGender=b.dataset.g;render()});
+  const make=document.createElement("button");make.type="button";make.className="sh-primary oth-make";make.textContent=X.othMake;
+  make.onclick=()=>{if(!othName.trim()){inp.placeholder=X.othNeed;inp.focus();return}const it=othItem();openShare(it,it.label)};
+  list.appendChild(make);
+}
+const VIEWS={umrah:l=>renderUmrah(l),asma:renderAsma,duas:renderDuas,others:renderOthers};
+
 function render(){
+  renderHijri();
   const id=(location.hash||"").slice(1);
   cur=SECTIONS.find(s=>s.id===id)||SECTIONS.find(s=>s.id===defaultSection());
   SECTIONS.forEach(s=>document.getElementById("tab-"+s.id).setAttribute("aria-selected",s===cur));
@@ -1125,7 +1551,8 @@ function render(){
   document.getElementById("sec-hint").textContent=SEC_UI[cur.id][lang][2];
   const list=document.getElementById("list");list.innerHTML="";
   const rbtn=document.getElementById("reset");rbtn.textContent=UI[lang].reset;rbtn.dataset.armed="";rbtn.hidden=false;
-  if(cur.custom){renderUmrah(list);return}
+  const swb=document.getElementById("share-wird");swb.hidden=true;
+  if(cur.custom){(VIEWS[cur.view]||VIEWS.umrah)(list);return}
   releaseWake();
   if(cur.feel){
     const fsec=renderFeelChips(list);
@@ -1133,6 +1560,7 @@ function render(){
     cur=fsec;
   }
   const secName=cur.label||SEC_UI[cur.id][lang][1];
+  const wsec=cur;swb.hidden=false;swb.textContent=NX[lang].shareWird;swb.onclick=()=>openShare(null,secName,()=>makeWirdImage(wsec,secName));
   const u=UI[lang];
   cur.items.forEach((it,i)=>{
     const tr=trans(it);
@@ -1145,11 +1573,12 @@ function render(){
     card.innerHTML=`${head?`<h3>${esc(head)}</h3>`:""}<p class="txt" lang="ar" dir="rtl">${esc(it.x)}</p>`+
       (tl?`<p class="tl" lang="${lang}-Latn" dir="ltr">${esc(tl)}</p>`:"")+
       (mean?`<p class="mean" lang="${lang}" dir="${lang==="ur"?"rtl":"ltr"}">${esc(mean)}</p>`:"")+
-      `<div class="foot"><div class="meta">${it.q||it.r?`<div>${esc(srcText(it))}</div>`:""}${fadl?`<details><summary>${esc(u.fadl)}</summary><p>${esc(fadl)}</p></details>`:""}<button class="share" type="button">${esc(SHARE_UI[lang].btn)}</button></div>
+      `<div class="foot"><div class="meta">${it.q||it.r?`<div>${esc(srcText(it))}</div>`:""}${fadl?`<details><summary>${esc(u.fadl)}</summary><p>${esc(fadl)}</p></details>`:""}<button class="share" type="button">${esc(SHARE_UI[lang].btn)}</button><button class="linkbtn memo-btn" type="button">${esc(NX[lang].memo)}</button></div>
       <button class="count" type="button" aria-label="${esc(u.count)}"><svg viewBox="0 0 62 62"><circle class="trk" cx="31" cy="31" r="${R}"/><circle class="prg" cx="31" cy="31" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span></span></button></div>`;
-    card.querySelector(".txt").onclick=()=>tap(i);
+    card.querySelector(".txt").onclick=()=>{if(card.classList.contains("memo"))return;tap(i)};
     card.querySelector(".count").onclick=()=>tap(i);
     card.querySelector(".share").onclick=()=>openShare(it,head||secName);
+    const mkey=cur.id+":"+i;card.querySelector(".memo-btn").onclick=()=>{card.classList.add("memo");memoRender(card,it,mkey)};
     list.appendChild(card);
     paint(i);
   });
@@ -1164,7 +1593,7 @@ function paint(i){
   card.querySelector(".count span").innerHTML=done?"✓":`${num(left)}${it.n>1?`<small>×${num(it.n)}</small>`:""}`;
 }
 function summary(){
-  if(cur.custom){umrahSummary();return}
+  if(cur.custom){if(!cur.view||cur.view==="umrah")umrahSummary();return}
   const st=secState(cur);let total=0,got=0,doneN=0;
   cur.items.forEach((it,i)=>{const c=Math.min(st.c[i]||0,it.n);total+=it.n;got+=c;if(c>=it.n)doneN++});
   document.getElementById("bar").style.width=(got/total*100)+"%";
